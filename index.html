@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRP Virtual Tour - Masjid Raden Patah UB</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+</head>
+<body>
+
+  <!-- SCENE 1: HALAMAN PEMBUKA (F-01) -->
+  <section id="landing-screen" class="screen active">
+    <div class="card-container">
+      <div class="badge">UNIVERSITAS BRAWIJAYA</div>
+      <h1>MRP Virtual Tour</h1>
+      <p>Jelajahi arsitektur dan sejarah Masjid Raden Patah Universitas Brawijaya secara virtual dalam panorama 360°.</p>
+      <button id="btn-start" class="btn-primary">Mulai Virtual Tour</button>
+    </div>
+  </section>
+
+  <!-- SCENE 2: MENU UTAMA (F-02, F-03, F-11) -->
+  <section id="menu-screen" class="screen">
+    <div class="menu-wrapper">
+      <header class="menu-header">
+        <h2>Pilih Area Virtual Tour</h2>
+        <p>Pilih titik awal eksplorasi Masjid Raden Patah UB (9 Titik Utama)</p>
+      </header>
+
+      <div id="location-grid" class="location-grid">
+        <!-- Diisi otomatis oleh app.js -->
+      </div>
+
+      <footer class="menu-footer">
+        <button id="btn-help" class="btn-secondary">Bantuan</button>
+        <button id="btn-about" class="btn-secondary">Tentang</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- HUD OVERLAY SAAT MODE PANORAMA (F-09, F-10) -->
+  <div id="vr-hud" class="hidden">
+    <div class="hud-top">
+      <div class="location-badge">
+        <span id="hud-floor">Area Eksterior</span>
+        <h3 id="hud-title">Halaman Depan (Selatan)</h3>
+      </div>
+      <button id="btn-back-menu" class="btn-hud">Kembali ke Menu</button>
+    </div>
+    <div class="hud-bottom">
+      <span class="hint-text">Geser layar / gerakkan kepala untuk melihat 360° • Klik ikon (i) untuk info & panah untuk pindah</span>
+    </div>
+  </div>
+
+  <!-- SCENE 4: PANEL INFORMASI HOTSPOT (F-07, F-08) -->
+  <div id="info-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Judul Objek</h3>
+      <img id="modal-image" src="" alt="Detail Objek" class="hidden" />
+      <p id="modal-desc">Deskripsi objek akan muncul di sini.</p>
+      <button id="btn-close-modal" class="btn-primary">Tutup</button>
+    </div>
+  </div>
+
+  <!-- MODAL BANTUAN & TENTANG (F-11) -->
+  <div id="misc-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="misc-title">Bantuan</h3>
+      <div id="misc-body"></div>
+      <button id="btn-close-misc" class="btn-primary">Tutup</button>
+    </div>
+  </div>
+
+  <!-- SCENE 3: KANVAS A-FRAME 360° (F-04, F-05, F-06) -->
+  <a-scene id="vr-scene" vr-mode-ui="enabled: true" embedded>
+    <a-assets id="asset-container">
+      <img id="img-2188" src="assets/GS__2188.JPG" crossorigin="anonymous" />
+      <img id="img-2197" src="assets/GS__2197.JPG" crossorigin="anonymous" />
+      <img id="img-2186" src="assets/GS__2186.JPG" crossorigin="anonymous" />
+      <img id="img-2187" src="assets/GS__2187.JPG" crossorigin="anonymous" />
+      <img id="img-2212" src="assets/GS__2212.JPG" crossorigin="anonymous" />
+      <img id="img-2201" src="assets/GS__2201.JPG" crossorigin="anonymous" />
+      <img id="img-2189" src="assets/GS__2189.JPG" crossorigin="anonymous" />
+      <img id="img-2191" src="assets/GS__2191.JPG" crossorigin="anonymous" />
+      <img id="img-2216" src="assets/GS__2216.JPG" crossorigin="anonymous" />
+    </a-assets>
+
+    <!-- Bola Panorama 360 -->
+    <a-sky id="sky-panorama" src="#img-2188" rotation="0 -90 0"></a-sky>
+
+    <!-- Wadah Hotspot Dinamis (Navigasi & Info) -->
+    <a-entity id="hotspot-container"></a-entity>
+
+    <!-- Kamera & Gaze Cursor (Mendukung Cardboard Fuse + Mouse/Touch) -->
+    <a-entity id="rig" position="0 1.6 0">
+      <a-camera look-controls="reverseMouseDrag: false">
+        <a-cursor
+          id="gaze-cursor"
+          fuse="true"
+          fuse-timeout="1500"
+          raycaster="objects: .clickable"
+          geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+          material="color: #10b981; shader: flat"
+          animation__fusing="property: scale; startEvents: fusing; easing: easeInCubic; dur: 1500; from: 1 1 1; to: 0.2 0.2 0.2"
+          animation__mouseleave="property: scale; startEvents: mouseleave; easing: easeInCubic; dur: 200; to: 1 1 1">
+        </a-cursor>
+      </a-camera>
+    </a-entity>
+  </a-scene>
+
+  <script src="app.js"></script>
+</body>
+</html>
