@@ -1,4 +1,5 @@
 import { floorLabel } from '../data/floors.js';
+import { setProtectedImage } from './protected-image.js';
 
 const HELP_STEPS = [
   {
@@ -131,7 +132,10 @@ export function initModals({ onInfoClosed } = {}) {
       infoTitle.textContent = item.title;
       infoText.textContent = item.desc;
       infoImage.classList.toggle('hidden', !item.image);
-      if (item.image) infoImage.src = item.image;
+      if (item.image) {
+        setProtectedImage(infoImage, item.image);
+        infoImage.setAttribute('aria-label', item.imageAlt ?? item.title);
+      }
       open(info, 'info-close-btn');
     },
     openHelp(step = 0) {

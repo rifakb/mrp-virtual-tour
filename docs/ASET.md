@@ -3,6 +3,10 @@
 Semua file di `public/panorama/` berukuran 4096x2048 (WEBP, kualitas 82). Thumbnail 480x240 ada di `thumb/` dengan nama sama.
 Sumber: foto 5760x2880 hasil konversi tim. Foto asli kamera tetap disimpan di luar repo.
 
+## Logo
+
+`src/assets/logos/`: `ub.webp` (119x120) dan `filkom.webp` (376x120) untuk tampil setinggi 48 px (pembuka) dan 32 px (dialog Tentang) dengan ketajaman 3x, serta `ub-favicon.png` (64x64). Dibuat dari logo resmi yang diberikan tim (PNG transparan), margin transparan dipangkas. Dimuat lewat CSS (`.brand-logo`) sebagai elemen terlindungi.
+
 ## Audio voice over
 
 Berkas MP3 di `public/audio/`, 18 file (9 narasi titik dan 9 narasi pin). Nama dan teksnya ada di `NASKAH-VOICE-OVER.md`. Status: belum dibuat.

@@ -10,6 +10,7 @@ import { initHud } from './ui/hud.js';
 import { initIntroHero } from './ui/intro.js';
 import { initMenu } from './ui/menu.js';
 import { initModals } from './ui/modals.js';
+import { initImageProtection } from './ui/protected-image.js';
 import { createRouter } from './ui/router.js';
 import { initScreens } from './ui/screens.js';
 import { initToast } from './ui/toast.js';
@@ -20,6 +21,8 @@ const byId = (id) => document.getElementById(id);
 const FIRST_LOCATION_ID = MENU_ORDER[0];
 const HELP_SEEN_KEY = 'mrp-tour:help-seen';
 const APP_TITLE = 'MRP Virtual Tour - Masjid Raden Patah UB';
+
+initImageProtection();
 
 const toast = initToast();
 const screens = initScreens();

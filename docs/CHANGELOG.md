@@ -2,6 +2,10 @@
 
 ## Belum dirilis
 
+- Logo Universitas Brawijaya dan FILKOM UB dipasang di layar pembuka (di atas pil UNIVERSITAS BRAWIJAYA) dan di dialog Tentang, dengan tinggi sama dan pemisah garis tipis. Berkas WEBP 3x di `src/assets/logos/`, logo UB juga jadi favicon. Memakai komponen `.protected-image` sehingga ikut aturan proteksi gambar.
+- README.md dilengkapi berdasarkan dokumen rancangan PA-1 (informasi proyek, objek, tujuan, persona, kebutuhan fungsional beserta statusnya, tim dan jadwal) digabung penjelasan fitur, struktur, cara menjalankan, pengelolaan konten, dan batasan website.
+- Foto beranda tidak lagi didahului kotak oranye: placeholder diganti abu netral (`--photo-placeholder`), thumbnail hero dipasang lewat CSS supaya mulai diunduh bersama stylesheet, dan penggantian ke foto penuh menunggu `decode()` selesai. Kartu Pilih Area ikut memakai placeholder netral dan fade-in saat foto siap.
+- Proteksi akses gambar sesuai Niconsite Image Access Protection Standard: foto hero, thumbnail kartu area, dan gambar panel info kini berupa `div.protected-image` dengan `background-image`, `role="img"`, dan `aria-label` (bukan `<img>`). Tidak ada "Open image in new tab" atau drag. `user-select: none` dan `-webkit-user-drag: none` aktif, overlay transparan tanpa pointer event. Context menu hanya diblokir di `.protected-image` dan scene panorama (`src/ui/protected-image.js`), bukan global.
 - Perbaikan kilasan HTML tanpa gaya saat dibuka atau di-refresh: CSS dipindah dari `import` di `src/main.js` ke tag `<link>` di `index.html` (memblokir render), font Poppins 600 dan 800 di-preload, foto hero mulai diunduh dari HTML, dan layar awal ditentukan dari hash lewat skrip kecil di `<head>` supaya refresh di `#/area` atau `#/tur/...` tidak menampilkan layar pembuka dulu.
 - Penyebutan arah mata angin dihapus dari judul titik, label panah, deskripsi pin, dan naskah voice over. Ruang salat kini dibedakan lewat "Putri" dan "Putra". ID titik dan nama file audio/panorama tidak berubah.
 

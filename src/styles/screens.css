@@ -20,6 +20,43 @@
   gap: var(--sp-16);
 }
 
+/* Logo institusi: tinggi sama, dipisah garis tipis. Berkas berukuran 3x tinggi tampil agar tajam di layar rapat piksel. */
+.brand-row {
+  --brand-h: var(--sp-48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-16);
+}
+
+.brand-row--modal {
+  --brand-h: var(--sp-32);
+  justify-content: flex-start;
+  margin-bottom: var(--sp-24);
+}
+
+.brand-logo.protected-image {
+  height: var(--brand-h);
+  background-size: contain;
+  background-position: center;
+}
+
+.brand-logo--ub {
+  aspect-ratio: 119 / 120;
+  background-image: url('../assets/logos/ub.webp');
+}
+
+.brand-logo--filkom {
+  aspect-ratio: 376 / 120;
+  background-image: url('../assets/logos/filkom.webp');
+}
+
+.brand-row__divider {
+  width: var(--bw-hairline);
+  height: var(--sp-24);
+  background-color: var(--line);
+}
+
 /* Di mobile: foto di atas, konten di bawah sesuai spesifikasi */
 .intro-stage {
   display: flex;
@@ -63,15 +100,16 @@
   height: clamp(220px, 38vh, 420px);
   border-radius: var(--r-card);
   overflow: hidden;
-  background-color: var(--warm-fallback);
+  background-color: var(--photo-placeholder);
   box-shadow: var(--elev-2);
 }
 
-.intro-photo-frame img {
+/* Thumbnail dipasang di CSS agar mulai diunduh bersama stylesheet. initIntroHero menggantinya dengan foto penuh. */
+.intro-hero {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
+  background-image: url('/panorama/thumb/ext-01-halaman-depan.webp');
+  background-position: center 45%;
 }
 
 .intro-actions {

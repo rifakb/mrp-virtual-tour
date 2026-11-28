@@ -5,7 +5,7 @@ File referensi itu adalah acuan visual. Kode produksi ada di `src/styles/`.
 
 ## Aturan
 
-- Semua elemen UI monokrom. Semua foto (panorama, thumbnail, hero) tetap berwarna penuh.
+- Semua elemen UI monokrom. Semua foto (panorama, thumbnail, hero) dan logo institusi (UB, FILKOM) tetap berwarna asli, tidak diubah warnanya.
 - Label di atas foto selalu memakai pil solid, bukan teks lepas, supaya terbaca di foto terang maupun gelap.
 - Fungsi dibedakan lewat bentuk dan label, tidak bergantung pada warna.
 - Judul kapital, berat 800, rapat tapi tidak bersentuhan. Dipakai hanya untuk judul layar.
@@ -90,3 +90,12 @@ Surface panel info 92% (token foto 88%) karena berisi paragraf yang dibaca lama.
 - Posisi awal hotspot adalah estimasi. Kalibrasi di browser dengan `?debug` (docs/KALIBRASI.md).
 - Ukuran dan sudut UI VR (panel 2 m, dok pitch -50) adalah perkiraan ergonomi dan perlu dicoba di perangkat Cardboard.
 - Panel info VR menampung sekitar 270 karakter isi (9 baris). Lebih dari itu dipotong dengan elipsis, jadi teks info yang panjang perlu diringkas atau dipecah.
+
+## Proteksi akses gambar
+
+Mengacu pada Niconsite Image Access Protection Standard. Berlaku untuk foto yang tampil di HTML:
+
+- Gambar memakai `background-image` pada elemen `.protected-image` dengan `role="img"` dan `aria-label`. Jangan menambah `<img>` untuk foto tur, kecuali gambar konten yang memang perlu diindeks mesin pencari.
+- `setProtectedImage` (`src/ui/protected-image.js`) memasang gambar dari JS. Gambar yang bisa tidak ada (kartu area) dicek lewat elemen `Image` yang tidak dipasang ke DOM.
+- Context menu diblokir hanya di `.protected-image` dan `#vr-scene`. Jangan memblokirnya secara global.
+- Ini mengurangi kemudahan mengambil gambar, bukan mencegahnya. URL tetap terlihat di Network tab. Proteksi hotlink, private storage, dan signed URL dikerjakan di level hosting dan tidak berlaku untuk aset statis publik ini.

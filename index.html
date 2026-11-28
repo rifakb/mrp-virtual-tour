@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#F8F8F8" />
   <meta name="description" content="Tur virtual panorama 360 derajat Masjid Raden Patah Universitas Brawijaya, bisa dibuka lewat layar ponsel atau kacamata VR Cardboard." />
   <title>MRP Virtual Tour - Masjid Raden Patah UB</title>
+  <link rel="icon" type="image/png" href="/src/assets/logos/ub-favicon.png" />
 
   <!--
     Penentuan layar awal dari hash, sebelum CSS dan JS jalan. Tanpa ini refresh di #/area atau #/tur/...
@@ -39,6 +40,11 @@
     <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title">
       <div class="container intro-layout">
         <div class="intro-header">
+          <div class="brand-row">
+            <div class="brand-logo brand-logo--ub protected-image" role="img" aria-label="Logo Universitas Brawijaya"></div>
+            <span class="brand-row__divider" aria-hidden="true"></span>
+            <div class="brand-logo brand-logo--filkom protected-image" role="img" aria-label="Logo Fakultas Ilmu Komputer Universitas Brawijaya"></div>
+          </div>
           <span class="pill pill--active">UNIVERSITAS BRAWIJAYA</span>
         </div>
 
@@ -47,7 +53,7 @@
             <h1 id="intro-title" class="t-display">MRP VIRTUAL TOUR</h1>
           </div>
           <div class="intro-photo-frame">
-            <img id="intro-hero-img" src="/panorama/thumb/ext-01-halaman-depan.webp" fetchpriority="high" decoding="async" alt="Panorama berwarna halaman depan Masjid Raden Patah Universitas Brawijaya dengan arsitektur bernuansa Majapahit" />
+            <div id="intro-hero-img" class="intro-hero protected-image" role="img" aria-label="Panorama berwarna halaman depan Masjid Raden Patah Universitas Brawijaya dengan arsitektur bernuansa Majapahit"></div>
           </div>
         </div>
 
@@ -153,7 +159,7 @@
           <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <img id="info-panel-img" class="info-sheet__img hidden" alt="" />
+      <div id="info-panel-img" class="info-sheet__img protected-image hidden" role="img" aria-label=""></div>
       <p id="info-panel-text" class="panel-text"></p>
     </div>
   </div>
@@ -198,6 +204,12 @@
         <button type="button" id="about-close-btn" class="icon-btn" aria-label="Tutup informasi tentang proyek">
           <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
+      </div>
+
+      <div class="brand-row brand-row--modal">
+        <div class="brand-logo brand-logo--ub protected-image" role="img" aria-label="Logo Universitas Brawijaya"></div>
+        <span class="brand-row__divider" aria-hidden="true"></span>
+        <div class="brand-logo brand-logo--filkom protected-image" role="img" aria-label="Logo Fakultas Ilmu Komputer Universitas Brawijaya"></div>
       </div>
 
       <ul class="about-list">

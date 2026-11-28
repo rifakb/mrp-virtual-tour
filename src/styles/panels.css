@@ -212,9 +212,9 @@
 
 .info-sheet__img {
   width: 100%;
-  max-height: calc(var(--sp-64) * 3);
-  object-fit: cover;
+  height: calc(var(--sp-64) * 3);
   border-radius: var(--r-card);
+  overflow: hidden;
 }
 
 .toast-floating {

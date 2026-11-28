@@ -20,8 +20,8 @@
   --focus-halo-light: rgba(248, 248, 248, 0.94);
   --focus-halo-dark: rgba(23, 23, 23, 0.92);
 
-  /* Placeholder warna hangat sebelum canvas panorama siap */
-  --warm-fallback: #B86B43;
+  /* Placeholder netral sebelum foto selesai dimuat, supaya tidak ada kilasan warna lain */
+  --photo-placeholder: #D9D9D9;
 
   /* Tipografi fluid berbasis Poppins */
   --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -94,6 +94,33 @@ html, body {
 img, svg {
   display: block;
   max-width: 100%;
+}
+
+/* Cadangan untuk <img> yang mungkin ditambah kelak. Gambar yang dilindungi memakai .protected-image. */
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/*
+ * Proteksi akses gambar (Niconsite Image Access Protection Standard): gambar tampil sebagai
+ * background-image pada elemen ber-role="img", bukan <img>, jadi tidak ada "Open image in new tab" dan drag.
+ * Overlay tidak menangkap pointer supaya klik tetap menembus ke kartu atau tombol di bawahnya.
+ */
+.protected-image {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.protected-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 button {

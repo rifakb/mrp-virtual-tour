@@ -1,5 +1,6 @@
 import { FLOORS, floorIdOf, floorLabel } from '../data/floors.js';
 import { ICON_ARROW_RIGHT, ICON_LOCK } from './icons.js';
+import { setProtectedImage } from './protected-image.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -20,11 +21,9 @@ function createCard(location, { getThumbnail, onSelect, onMissing, isUnavailable
   card.type = 'button';
 
   const media = el('span', 'area-card__media');
-  const image = document.createElement('img');
-  image.src = getThumbnail(location.panorama);
-  image.alt = `Foto panorama ${location.title}`;
-  image.loading = 'lazy';
-  image.decoding = 'async';
+  const image = el('span', 'area-card__image protected-image');
+  image.setAttribute('role', 'img');
+  image.setAttribute('aria-label', `Foto panorama ${location.title}`);
   const badge = el('span', 'pill pill--on-photo area-card__badge', floorLabel(location.floor));
   media.append(image, badge);
 
@@ -39,10 +38,18 @@ function createCard(location, { getThumbnail, onSelect, onMissing, isUnavailable
   if (isUnavailable(location.id)) markUnavailable(card, badge, arrow);
 
   // Foto yang belum ada (mis. Lobi Dalam) ditandai "Segera hadir" supaya tidak membuka layar kosong.
-  image.addEventListener('error', () => {
+  // Gambar tampil sebagai background-image, jadi ketersediaannya dicek lewat elemen Image yang tidak dipasang ke DOM.
+  const thumbnailUrl = getThumbnail(location.panorama);
+  const probe = new Image();
+  probe.onload = () => {
+    setProtectedImage(image, thumbnailUrl);
+    image.classList.add('is-loaded');
+  };
+  probe.onerror = () => {
     markUnavailable(card, badge, arrow);
     onMissing(location.id);
-  });
+  };
+  probe.src = thumbnailUrl;
   return card;
 }
 
