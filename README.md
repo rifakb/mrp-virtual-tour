@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/assets/logos/mrp-logo.webp" alt="Logo MRP Virtual Tour" width="220" />
+</p>
+
 # MRP Virtual Tour
 
 Tur virtual panorama 360° **Masjid Raden Patah Universitas Brawijaya (MRP UB)**, Kota Malang. Berjalan di peramban (WebVR berbasis A-Frame), bisa dipakai lewat layar sentuh, mouse, atau kacamata VR Cardboard.
@@ -83,7 +87,7 @@ Alasan MRP UB cocok untuk tur panorama 360°:
 
 **Layar dan navigasi**
 
-- **Pembuka.** Logo Universitas Brawijaya dan FILKOM UB, judul, ajakan mulai, foto hero, tombol *Mulai Tur* dan *Pilih Area*. Logo yang sama tampil di dialog *Tentang*, dan logo UB dipakai sebagai favicon.
+- **Pembuka.** Lambang MRP Virtual Tour di atas pil, judul, ajakan mulai, foto hero, tombol *Mulai Tur* dan *Pilih Area*, lalu logo Universitas Brawijaya dan FILKOM UB di bagian bawah. Logo UB dan FILKOM juga tampil di dialog *Tentang*.
 - **Pilih Area.** Kartu thumbnail per titik, dikelompokkan lewat tab lantai (Eksterior, Lantai 1, Lantai 2, Bawah Tanah). Titik yang fotonya belum ada ditandai "Segera hadir".
 - **Panorama 360°.** Putar pandangan dengan seret layar, mouse, sensor gerak, atau gerak kepala di Cardboard. Foto dimuat per titik, bukan semuanya di awal.
 - **Hotspot navigasi.** Panah di lantai untuk berpindah ke ruang atau lantai lain.
@@ -153,7 +157,7 @@ Kode dan prioritas (MoSCoW) mengikuti dokumen rancangan PA-1. Status di kolom te
 
 | Kode | Kebutuhan | Prioritas | Status implementasi |
 | --- | --- | --- | --- |
-| F-01 | Halaman pembuka berisi judul, logo, dan tombol mulai | Must | Ada, dengan logo Universitas Brawijaya dan FILKOM UB |
+| F-01 | Halaman pembuka berisi judul, logo, dan tombol mulai | Must | Ada, dengan lambang MRP Virtual Tour serta logo UB dan FILKOM UB |
 | F-02 | Menu pilihan area | Must | Ada (Pilih Area dengan tab lantai) |
 | F-03 | Memilih salah satu titik tur | Must | Ada |
 | F-04 | Panorama 360° dari titik terpilih, minimal 6 titik | Must | Ada, 9 titik terdaftar. Foto Lobi Dalam belum ada di repo |
@@ -217,7 +221,7 @@ src/audio/              pemutar narasi dan pemetaan nama berkas
 src/ui/                 menu, layar, HUD, modal, rute, toast, jejak titik, proteksi gambar
 src/styles/             token dan komponen (lihat docs/DESIGN.md)
 src/assets/fonts/       Poppins self-host
-src/assets/logos/       logo UB dan FILKOM (WEBP 3x) dan favicon
+src/assets/logos/       logo MRP, logo UB dan FILKOM (WEBP), favicon dan apple-touch-icon
 tests/                  tes data tur, rute, suara, tata letak VR, penempatan, proteksi gambar
 scripts/verify.mjs      skrip verifikasi lokal
 docs/                   catatan proyek (lihat docs/README.md)
@@ -243,7 +247,7 @@ docs/                   catatan proyek (lihat docs/README.md)
 
 **Proteksi akses gambar** (Niconsite Image Access Protection Standard)
 
-- Foto dan logo di HTML (hero, logo UB dan FILKOM, thumbnail kartu, gambar panel info) tampil sebagai `background-image` pada elemen `.protected-image` ber-`role="img"` dan `aria-label`, bukan `<img>`. Tidak ada "Open image in new tab" dan tidak bisa di-drag.
+- Foto dan logo di HTML (hero, lambang MRP, logo UB dan FILKOM, thumbnail kartu, gambar panel info) tampil sebagai `background-image` pada elemen `.protected-image` ber-`role="img"` dan `aria-label`, bukan `<img>`. Tidak ada "Open image in new tab" dan tidak bisa di-drag.
 - Seleksi dan drag dimatikan pada elemen itu. Menu klik kanan hanya diblokir di elemen tersebut dan scene panorama, tidak di seluruh halaman.
 - Ini **mengurangi kemudahan** mengambil gambar, bukan mencegahnya. URL tetap terlihat di tab Network.
 - Private storage, signed URL, hotlink protection, dan monitoring adalah urusan hosting dan operasi, tidak berlaku untuk aset statis publik ini.

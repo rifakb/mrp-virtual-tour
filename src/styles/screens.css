@@ -2,41 +2,54 @@
    LAYAR A: PEMBUKA (DNA SLIDE SAMPUL PDF)
    ===================================================================== */
 .intro-layout {
-  min-height: 100vh;
-  min-height: 100dvh;
+  --intro-title-size: clamp(2rem, min(7.2vw, 10vh), 5.5rem);
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: var(--sp-24);
-  padding-bottom: var(--sp-48);
-  gap: var(--sp-24);
+  padding-top: clamp(var(--sp-8), 2.5vh, var(--sp-32));
+  padding-bottom: clamp(var(--sp-8), 2.5vh, var(--sp-32));
+  gap: clamp(var(--sp-8), 2vh, var(--sp-24));
 }
 
 .intro-header {
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--sp-16);
+  gap: clamp(var(--sp-4), 1.5vh, var(--sp-16));
 }
 
 /* Logo institusi: tinggi sama, dipisah garis tipis. Berkas berukuran 3x tinggi tampil agar tajam di layar rapat piksel. */
 .brand-row {
-  --brand-h: var(--sp-48);
+  --brand-h: var(--sp-32);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-16);
 }
 
+.brand-row--intro {
+  --brand-h: clamp(var(--sp-24), 4.5vh, var(--sp-32));
+}
+
 .brand-row--modal {
-  --brand-h: var(--sp-32);
   justify-content: flex-start;
   margin-bottom: var(--sp-24);
 }
 
 .brand-logo.protected-image {
   height: var(--brand-h);
+  background-size: contain;
+  background-position: center;
+}
+
+/* Lambang aplikasi di atas pil pembuka. Berkas WEBP 3x tinggi tampil. */
+.brand-mark.protected-image {
+  width: clamp(var(--sp-48), 8vh, calc(var(--sp-64) * 1.125));
+  aspect-ratio: 974 / 863;
+  background-image: url('../assets/logos/mrp-mark.webp');
   background-size: contain;
   background-position: center;
 }
@@ -59,9 +72,11 @@
 
 /* Di mobile: foto di atas, konten di bawah sesuai spesifikasi */
 .intro-stage {
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--sp-24);
+  gap: clamp(var(--sp-8), 2vh, var(--sp-24));
   align-items: center;
 }
 
@@ -70,7 +85,8 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--sp-16);
+  flex: 0 0 auto;
+  gap: clamp(var(--sp-8), 1.8vh, var(--sp-16));
   width: 100%;
   max-width: 600px;
   /* Di kolom flex, max-width tanpa margin otomatis membuat blok menempel ke kiri */
@@ -88,16 +104,22 @@
 }
 
 .intro-title-wrap {
+  flex: 0 0 auto;
   position: relative;
   z-index: 4;
   width: 100%;
   text-align: center;
 }
 
+.intro-title-wrap .t-display {
+  font-size: var(--intro-title-size);
+}
+
 .intro-photo-frame {
   position: relative;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  height: clamp(220px, 38vh, 420px);
   border-radius: var(--r-card);
   overflow: hidden;
   background-color: var(--photo-placeholder);
@@ -117,16 +139,9 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--sp-12);
-  margin-top: var(--sp-8);
 }
 
 @media (min-width: 768px) {
-  .intro-layout {
-    padding-top: var(--sp-32);
-    padding-bottom: var(--sp-64);
-    justify-content: center;
-  }
-
   .intro-stage {
     flex-direction: column;
     gap: 0;
@@ -134,7 +149,7 @@
 
   /* Judul raksasa menimpa tepi atas foto seperti sampul PDF tanpa terpotong */
   .intro-title-wrap {
-    margin-bottom: calc(var(--fs-display) * -0.34);
+    margin-bottom: calc(var(--intro-title-size) * -0.34);
   }
 
   .intro-title-wrap .t-display {
@@ -143,12 +158,11 @@
   }
 
   .intro-photo-frame {
-    height: clamp(260px, 42vh, 400px);
     z-index: 2;
   }
 
   .intro-copy {
-    margin-top: var(--sp-24);
+    margin-top: clamp(var(--sp-8), 2.5vh, var(--sp-24));
   }
 }
 

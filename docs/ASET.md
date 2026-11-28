@@ -3,9 +3,19 @@
 Semua file di `public/panorama/` berukuran 4096x2048 (WEBP, kualitas 82). Thumbnail 480x240 ada di `thumb/` dengan nama sama.
 Sumber: foto 5760x2880 hasil konversi tim. Foto asli kamera tetap disimpan di luar repo.
 
-## Logo
+## Logo dan ikon
 
-`src/assets/logos/`: `ub.webp` (119x120) dan `filkom.webp` (376x120) untuk tampil setinggi 48 px (pembuka) dan 32 px (dialog Tentang) dengan ketajaman 3x, serta `ub-favicon.png` (64x64). Dibuat dari logo resmi yang diberikan tim (PNG transparan), margin transparan dipangkas. Dimuat lewat CSS (`.brand-logo`) sebagai elemen terlindungi.
+Semua di `src/assets/logos/`. Dimuat lewat CSS sebagai elemen `.protected-image`, kecuali ikon di `<head>`.
+
+| File | Ukuran | Dipakai di |
+| --- | --- | --- |
+| `mrp-mark.webp` | 217x192 | Lambang di atas pil layar pembuka (tampil 64 px tinggi, 3x) |
+| `mrp-logo.webp` | 477x480 | Logo lengkap dengan teks, untuk README. Belum dipakai di halaman karena judul pembuka sudah memuat teks yang sama |
+| `ub.webp`, `filkom.webp` | 119x120, 376x120 | Logo UB dan FILKOM di bawah tombol pembuka dan di dialog Tentang (tampil 32 px tinggi, 3x) |
+| `favicon-32.png`, `favicon-192.png` | 32 dan 192 px | Favicon tab dan ikon besar |
+| `apple-touch-icon.png` | 180x180 | Ikon layar utama iOS, latar `#F8F8F8` karena iOS tidak mendukung transparan |
+
+Sumber: logo MRP Virtual Tour dan favicon buatan tim (WEBP transparan), logo UB dan FILKOM dari berkas resmi yang diberikan tim. Margin transparan dipangkas. Lambang `mrp-mark` adalah logo lengkap tanpa baris teks.
 
 ## Audio voice over
 

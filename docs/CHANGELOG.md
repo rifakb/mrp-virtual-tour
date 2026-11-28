@@ -2,7 +2,7 @@
 
 ## Belum dirilis
 
-- Logo Universitas Brawijaya dan FILKOM UB dipasang di layar pembuka (di atas pil UNIVERSITAS BRAWIJAYA) dan di dialog Tentang, dengan tinggi sama dan pemisah garis tipis. Berkas WEBP 3x di `src/assets/logos/`, logo UB juga jadi favicon. Memakai komponen `.protected-image` sehingga ikut aturan proteksi gambar.
+- Identitas visual dipasang: lambang MRP Virtual Tour di atas pil layar pembuka, logo Universitas Brawijaya dan FILKOM UB di bawah tombol pembuka dan di dialog Tentang (tinggi sama, pemisah garis tipis), serta favicon baru (32 dan 192 px) dan apple-touch-icon. Berkas di `src/assets/logos/`, semua gambar HTML memakai `.protected-image`. Detail di `docs/ASET.md`.
 - README.md dilengkapi berdasarkan dokumen rancangan PA-1 (informasi proyek, objek, tujuan, persona, kebutuhan fungsional beserta statusnya, tim dan jadwal) digabung penjelasan fitur, struktur, cara menjalankan, pengelolaan konten, dan batasan website.
 - Foto beranda tidak lagi didahului kotak oranye: placeholder diganti abu netral (`--photo-placeholder`), thumbnail hero dipasang lewat CSS supaya mulai diunduh bersama stylesheet, dan penggantian ke foto penuh menunggu `decode()` selesai. Kartu Pilih Area ikut memakai placeholder netral dan fade-in saat foto siap.
 - Proteksi akses gambar sesuai Niconsite Image Access Protection Standard: foto hero, thumbnail kartu area, dan gambar panel info kini berupa `div.protected-image` dengan `background-image`, `role="img"`, dan `aria-label` (bukan `<img>`). Tidak ada "Open image in new tab" atau drag. `user-select: none` dan `-webkit-user-drag: none` aktif, overlay transparan tanpa pointer event. Context menu hanya diblokir di `.protected-image` dan scene panorama (`src/ui/protected-image.js`), bukan global.

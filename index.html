@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#F8F8F8" />
   <meta name="description" content="Tur virtual panorama 360 derajat Masjid Raden Patah Universitas Brawijaya, bisa dibuka lewat layar ponsel atau kacamata VR Cardboard." />
   <title>MRP Virtual Tour - Masjid Raden Patah UB</title>
-  <link rel="icon" type="image/png" href="/src/assets/logos/ub-favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/src/assets/logos/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/src/assets/logos/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/src/assets/logos/apple-touch-icon.png" />
 
   <!--
     Penentuan layar awal dari hash, sebelum CSS dan JS jalan. Tanpa ini refresh di #/area atau #/tur/...
@@ -40,11 +42,7 @@
     <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title">
       <div class="container intro-layout">
         <div class="intro-header">
-          <div class="brand-row">
-            <div class="brand-logo brand-logo--ub protected-image" role="img" aria-label="Logo Universitas Brawijaya"></div>
-            <span class="brand-row__divider" aria-hidden="true"></span>
-            <div class="brand-logo brand-logo--filkom protected-image" role="img" aria-label="Logo Fakultas Ilmu Komputer Universitas Brawijaya"></div>
-          </div>
+          <div class="brand-mark protected-image" role="img" aria-label="Logo MRP Virtual Tour"></div>
           <span class="pill pill--active">UNIVERSITAS BRAWIJAYA</span>
         </div>
 
@@ -67,6 +65,11 @@
               <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <button type="button" class="btn btn--secondary" data-action="go-areas">Pilih Area</button>
+          </div>
+          <div class="brand-row brand-row--intro">
+            <div class="brand-logo brand-logo--ub protected-image" role="img" aria-label="Logo Universitas Brawijaya"></div>
+            <span class="brand-row__divider" aria-hidden="true"></span>
+            <div class="brand-logo brand-logo--filkom protected-image" role="img" aria-label="Logo Fakultas Ilmu Komputer Universitas Brawijaya"></div>
           </div>
         </div>
       </div>
