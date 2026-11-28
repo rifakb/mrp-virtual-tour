@@ -1,0 +1,24 @@
+{
+  "name": "mrp-virtual-tour",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Virtual tour 360 Masjid Raden Patah UB (WebVR, A-Frame). Project A Realitas Terkembang.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "aframe": "1.6.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

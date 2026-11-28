@@ -1,0 +1,260 @@
+/* =====================================================================
+   PANEL OVERLAY (INFORMASI, BANTUAN, TENTANG)
+   ===================================================================== */
+/* Panel Informasi tanpa scrim hitam penuh agar panorama tetap terlihat */
+.info-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: none;
+}
+
+.info-overlay.is-open {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--sp-12);
+}
+
+.info-sheet {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: var(--bw-hairline) solid var(--line);
+  border-radius: var(--r-sheet);
+  box-shadow: var(--elev-2);
+  padding: var(--sp-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  max-height: 78vh;
+  overflow-y: auto;
+  animation: sheetUp var(--dur-base) var(--ease);
+}
+
+.info-sheet__handle {
+  width: var(--sp-48);
+  height: var(--sp-4);
+  border-radius: var(--r-pill);
+  background-color: var(--pill-off);
+  margin: 0 auto var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .info-overlay.is-open {
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--sp-24);
+  }
+
+  .info-sheet {
+    max-width: 390px;
+    animation: cardSlideLeft var(--dur-base) var(--ease);
+  }
+
+  .info-sheet__handle {
+    display: none;
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-12);
+}
+
+/* Modal terpusat ringan untuk Bantuan dan Tentang */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: var(--scrim);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-16);
+}
+
+.modal-overlay.is-open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: var(--bw-hairline) solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--elev-2);
+  padding: var(--sp-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+  max-height: 88vh;
+  overflow-y: auto;
+  animation: sheetUp var(--dur-base) var(--ease);
+}
+
+.help-step-box {
+  padding: var(--sp-24);
+  border-radius: var(--r-card);
+  background-color: var(--bg);
+  border: var(--bw-hairline) solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-12);
+}
+
+.help-step-icon {
+  width: var(--sp-48);
+  height: var(--sp-48);
+  border-radius: var(--r-pill);
+  background-color: var(--ink);
+  color: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.step-dot {
+  width: var(--sp-8);
+  height: var(--sp-8);
+  border-radius: var(--r-pill);
+  background-color: var(--pill-off);
+  transition: width var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.step-dot.is-active {
+  width: var(--sp-24);
+  background-color: var(--ink);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  flex-wrap: wrap;
+}
+
+.about-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.about-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-12);
+  border-bottom: var(--bw-hairline) solid var(--line);
+}
+
+.about-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.toast-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--r-pill);
+  background-color: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  box-shadow: var(--elev-2);
+}
+
+.toast-floating {
+  position: fixed;
+  top: var(--sp-24);
+  left: 50%;
+  transform: translate(-50%, calc(var(--sp-16) * -1));
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.toast-floating.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(var(--sp-16)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardSlideLeft {
+  from { opacity: 0; transform: translateX(var(--sp-16)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.info-sheet__img {
+  width: 100%;
+  max-height: calc(var(--sp-64) * 3);
+  object-fit: cover;
+  border-radius: var(--r-card);
+}
+
+.toast-floating {
+  width: max-content;
+  max-width: calc(100vw - var(--sp-32));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Pengganti style inline di index.html */
+.pill--stack {
+  margin-bottom: var(--sp-8);
+}
+
+.panel-text {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.modal-actions__group {
+  display: flex;
+  gap: var(--sp-8);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-step-title {
+  font-size: 1.125rem;
+}
+
+.help-step-desc {
+  color: var(--ink);
+}

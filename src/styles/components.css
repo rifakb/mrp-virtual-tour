@@ -1,0 +1,304 @@
+/* =====================================================================
+   KOMPONEN INTI (MONOKROM PRESISI)
+   ===================================================================== */
+
+/* Pil label dan pil tab */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-16);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-pill);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  background-color: var(--pill-off);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.pill--active {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.pill--on-photo {
+  background-color: var(--surface-on-photo);
+  color: var(--on-photo);
+  border: var(--bw-hairline) solid var(--line-on-photo);
+}
+
+.pill-tab {
+  min-height: var(--touch-min);
+  padding: var(--sp-8) var(--sp-24);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  background-color: var(--pill-off);
+  color: var(--ink);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.pill-tab:hover:not(:disabled),
+.pill-tab.is-hover {
+  background-color: var(--pill-off-hover);
+}
+
+.pill-tab.is-active,
+.pill-tab[aria-selected="true"] {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.pill-tab.is-active:hover:not(:disabled),
+.pill-tab[aria-selected="true"]:hover:not(:disabled) {
+  background-color: var(--ink-hover);
+}
+
+.pill-tab:active:not(:disabled),
+.pill-tab.is-pressed {
+  transform: scale(0.97);
+}
+
+.pill-tab:disabled,
+.pill-tab.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Tombol primer dan sekunder */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  min-height: var(--touch-min);
+  padding: var(--sp-12) var(--sp-24);
+  border-radius: var(--r-btn);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.btn--primary {
+  background-color: var(--ink);
+  color: var(--bg);
+  border: var(--bw-thin) solid var(--ink);
+}
+
+.btn--primary:hover:not(:disabled),
+.btn--primary.is-hover {
+  background-color: var(--ink-hover);
+  border-color: var(--ink-hover);
+}
+
+.btn--primary:active:not(:disabled),
+.btn--primary.is-pressed {
+  transform: scale(0.97);
+  background-color: var(--ink-pressed);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border: var(--bw-thin) solid var(--ink);
+}
+
+.btn--secondary:hover:not(:disabled),
+.btn--secondary.is-hover {
+  background-color: var(--tint-hover);
+}
+
+.btn--secondary:active:not(:disabled),
+.btn--secondary.is-pressed {
+  transform: scale(0.97);
+  background-color: var(--tint-pressed);
+}
+
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Tombol ikon bulat, ukuran mengikuti --touch-min */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border-radius: var(--r-pill);
+  background-color: var(--bg);
+  color: var(--ink);
+  border: var(--bw-hairline) solid var(--line);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.icon-btn:hover:not(:disabled),
+.icon-btn.is-hover {
+  background-color: var(--pill-off);
+}
+
+.icon-btn:active:not(:disabled),
+.icon-btn.is-pressed {
+  transform: scale(0.94);
+}
+
+.icon-btn:disabled,
+.icon-btn.is-disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.icon-btn--on-photo {
+  background-color: var(--surface-on-photo);
+  color: var(--on-photo);
+  border: var(--bw-hairline) solid var(--line-on-photo-strong);
+}
+
+.icon-btn--on-photo:hover:not(:disabled),
+.icon-btn--on-photo.is-hover {
+  background-color: var(--ink-pressed);
+  border-color: var(--line-on-photo-hover);
+}
+
+.svg-icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Tombol suara: gelombang saat aktif, tanda silang saat mati. Bentuk berbeda, bukan hanya warna. */
+.voice-btn .voice-icon--off,
+.voice-btn[aria-pressed="false"] .voice-icon--on {
+  display: none;
+}
+
+.voice-btn[aria-pressed="false"] .voice-icon--off {
+  display: inline;
+}
+
+.svg-icon--sm {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* Kartu area */
+.area-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  background-color: var(--surface);
+  border: var(--bw-hairline) solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--elev-1);
+  transition: transform var(--dur-base) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+
+.area-card:hover:not(:disabled),
+.area-card.is-hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: var(--elev-2);
+}
+
+.area-card:active:not(:disabled),
+.area-card.is-pressed {
+  transform: scale(0.985);
+}
+
+.area-card:disabled,
+.area-card.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+  box-shadow: none;
+}
+
+.area-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background-color: var(--warm-fallback);
+  overflow: hidden;
+}
+
+.area-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.area-card:hover:not(:disabled) .area-card__media img,
+.area-card.is-hover .area-card__media img {
+  transform: scale(1.03);
+}
+
+.area-card__badge {
+  position: absolute;
+  top: var(--sp-12);
+  left: var(--sp-12);
+}
+
+.area-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  flex: 1;
+  padding: var(--sp-16) var(--sp-24);
+  min-height: var(--sp-64);
+}
+
+.area-card__title {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+}
+
+.area-card__arrow {
+  width: var(--sp-32);
+  height: var(--sp-32);
+  border-radius: var(--r-pill);
+  border: var(--bw-hairline) solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.area-card:hover:not(:disabled) .area-card__arrow,
+.area-card.is-hover .area-card__arrow {
+  background-color: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Di mode VR UI HTML diganti objek scene (src/scene/vr-ui.js). Disembunyikan agar tidak menutupi canvas. */
+body.is-vr .tour-hud,
+body.is-vr .info-overlay,
+body.is-vr .modal-overlay,
+body.is-vr .toast-floating {
+  display: none !important;
+}

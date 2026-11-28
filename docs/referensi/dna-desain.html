@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<!--
+  RINGKASAN TOKEN DESAIN (DIEKSTRAK DARI PDF LAPORAN P2 REALITAS TERKEMBANG)
+  ========================================================================
+  1. Warna:
+     - Latar utama (--bg): #F8F8F8 (putih keabuan bersih dari slide presentasi)
+     - Teks utama & pil aktif (--ink): #171717 (hampir hitam)
+     - Teks sekunder (--ink-2): #525252 (abu gelap, lolos kontras WCAG AA)
+     - Pil tidak aktif (--pill-off): #CFCFCF (abu muda dari navigasi pil atas slide)
+     - Garis pemisah (--line): rgba(23, 23, 23, 0.12) (hitam opasitas 12%)
+     - Permukaan di atas foto (--surface-on-photo): rgba(23, 23, 23, 0.88)
+     - Teks di atas permukaan foto (--on-photo): #F8F8F8
+     - Catatan: Semua elemen UI monokrom. Semua foto tetap berwarna penuh.
+  2. Tipografi:
+     - Keluarga font: 'Poppins', system-ui, sans-serif (400, 600, 800)
+     - Judul display: kapital semua, weight 800, letter-spacing -0.035em, line-height 0.95
+     - Subjudul: weight 600 | Teks isi: weight 400
+     - Skala fluid menggunakan clamp() untuk display, h1, h2, body, caption, label pil
+  3. Spasi, Radius, Elevasi & Gerak:
+     - Skala spasi: 4, 8, 12, 16, 24, 32, 48, 64 px
+     - Radius: pil 999px, kartu 20px, tombol 999px, sheet 20px
+     - Elevasi: 2 level halus (bayangan lembut untuk kartu dan overlay)
+     - Durasi & easing: 200ms dan 260ms dengan cubic-bezier(0.22, 1, 0.36, 1)
+     - Target sentuh minimum: 44px
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRP Virtual Tour - Referensi Desain UI/UX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Warna monokrom UI diekstrak dari PDF */
+      --bg: #F8F8F8;
+      --surface: #FFFFFF;
+      --ink: #171717;
+      --ink-2: #525252;
+      --pill-off: #CFCFCF;
+      --pill-off-hover: #BFBFBF;
+      --line: rgba(23, 23, 23, 0.12);
+      --surface-on-photo: rgba(23, 23, 23, 0.88);
+      --on-photo: #F8F8F8;
+
+      /* Placeholder warna hangat sebelum canvas panorama siap */
+      --warm-fallback: #B86B43;
+
+      /* Tipografi fluid berbasis Poppins */
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --fs-display: clamp(2.5rem, 7.2vw, 5.5rem);
+      --fs-h1: clamp(1.75rem, 3.8vw, 3rem);
+      --fs-h2: clamp(1.25rem, 2.2vw, 1.625rem);
+      --fs-body: clamp(0.9375rem, 1.1vw, 1rem);
+      --fs-caption: clamp(0.8125rem, 0.95vw, 0.875rem);
+      --fs-pill: clamp(0.75rem, 0.85vw, 0.8125rem);
+
+      /* Skala spasi presisi */
+      --sp-4: 4px;
+      --sp-8: 8px;
+      --sp-12: 12px;
+      --sp-16: 16px;
+      --sp-24: 24px;
+      --sp-32: 32px;
+      --sp-48: 48px;
+      --sp-64: 64px;
+
+      /* Radius komponen */
+      --r-pill: 999px;
+      --r-card: 20px;
+      --r-btn: 999px;
+      --r-sheet: 20px;
+
+      /* Elevasi maksimal dua level agar tetap datar dan presisi */
+      --elev-1: 0 2px 10px rgba(23, 23, 23, 0.06);
+      --elev-2: 0 12px 32px rgba(23, 23, 23, 0.14);
+
+      /* Gerak dan interaksi */
+      --dur-fast: 200ms;
+      --dur-base: 260ms;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --touch-min: 44px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Cincin fokus kontras ganda agar terbaca di atas latar terang maupun foto gelap */
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(248, 248, 248, 0.94);
+    }
+
+    .on-photo:focus-visible,
+    .tour-stage :focus-visible,
+    .vr-stage :focus-visible {
+      outline: 2px solid var(--bg);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(23, 23, 23, 0.92);
+    }
+
+    /* Tautan lewati ke konten untuk pengguna papan ketik */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: var(--sp-16);
+      z-index: 2000;
+      background: var(--ink);
+      color: var(--bg);
+      padding: var(--sp-12) var(--sp-16);
+      border-radius: var(--r-pill);
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      text-decoration: none;
+      transition: top var(--dur-fast) var(--ease);
+    }
+
+    .skip-link:focus {
+      top: var(--sp-16);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Struktur layar tunggal */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: var(--sp-24);
+      padding-right: var(--sp-24);
+    }
+
+    /* Tipografi dasar */
+    .t-display {
+      font-size: var(--fs-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .t-h1 {
+      font-size: var(--fs-h1);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .t-h2 {
+      font-size: var(--fs-h2);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .t-caption {
+      font-size: var(--fs-caption);
+      color: var(--ink-2);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* =====================================================================
+       KOMPONEN INTI (MONOKROM PRESISI)
+       ===================================================================== */
+
+    /* Pil label dan pil tab */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-8);
+      padding: 6px var(--sp-16);
+      border-radius: var(--r-pill);
+      font-size: var(--fs-pill);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      background-color: var(--pill-off);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .pill--active {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .pill--on-photo {
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      border: 1px solid rgba(248, 248, 248, 0.16);
+    }
+
+    .pill-tab {
+      min-height: var(--touch-min);
+      padding: var(--sp-8) var(--sp-24);
+      border-radius: var(--r-pill);
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      background-color: var(--pill-off);
+      color: var(--ink);
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .pill-tab:hover:not(:disabled),
+    .pill-tab.is-hover {
+      background-color: var(--pill-off-hover);
+    }
+
+    .pill-tab.is-active,
+    .pill-tab[aria-selected="true"] {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .pill-tab.is-active:hover:not(:disabled),
+    .pill-tab[aria-selected="true"]:hover:not(:disabled) {
+      background-color: #2B2B2B;
+    }
+
+    .pill-tab:active:not(:disabled),
+    .pill-tab.is-pressed {
+      transform: scale(0.97);
+    }
+
+    .pill-tab:disabled,
+    .pill-tab.is-disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Tombol primer dan sekunder */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-8);
+      min-height: var(--touch-min);
+      padding: var(--sp-12) var(--sp-24);
+      border-radius: var(--r-btn);
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .btn--primary {
+      background-color: var(--ink);
+      color: var(--bg);
+      border: 1.5px solid var(--ink);
+    }
+
+    .btn--primary:hover:not(:disabled),
+    .btn--primary.is-hover {
+      background-color: #2E2E2E;
+      border-color: #2E2E2E;
+    }
+
+    .btn--primary:active:not(:disabled),
+    .btn--primary.is-pressed {
+      transform: scale(0.97);
+      background-color: #000000;
+    }
+
+    .btn--secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    .btn--secondary:hover:not(:disabled),
+    .btn--secondary.is-hover {
+      background-color: rgba(23, 23, 23, 0.07);
+    }
+
+    .btn--secondary:active:not(:disabled),
+    .btn--secondary.is-pressed {
+      transform: scale(0.97);
+      background-color: rgba(23, 23, 23, 0.13);
+    }
+
+    .btn:disabled,
+    .btn.is-disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Tombol ikon bulat 44px */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--touch-min);
+      height: var(--touch-min);
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      border-radius: var(--r-pill);
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    }
+
+    .icon-btn:hover:not(:disabled),
+    .icon-btn.is-hover {
+      background-color: var(--pill-off);
+    }
+
+    .icon-btn:active:not(:disabled),
+    .icon-btn.is-pressed {
+      transform: scale(0.94);
+    }
+
+    .icon-btn:disabled,
+    .icon-btn.is-disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .icon-btn--on-photo {
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      border: 1px solid rgba(248, 248, 248, 0.22);
+    }
+
+    .icon-btn--on-photo:hover:not(:disabled),
+    .icon-btn--on-photo.is-hover {
+      background-color: #000000;
+      border-color: rgba(248, 248, 248, 0.45);
+    }
+
+    .icon-btn--inverted {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .icon-btn--inverted:hover:not(:disabled) {
+      background-color: #2E2E2E;
+    }
+
+    .svg-icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .svg-icon--sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Chip lokasi */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      min-height: var(--touch-min);
+      padding: var(--sp-8) var(--sp-16);
+      border-radius: var(--r-pill);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      color: var(--ink);
+      transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .chip:hover:not(:disabled),
+    .chip.is-hover {
+      border-color: var(--ink);
+      background-color: rgba(23, 23, 23, 0.04);
+    }
+
+    .chip:active:not(:disabled),
+    .chip.is-pressed {
+      transform: scale(0.97);
+    }
+
+    .chip:disabled,
+    .chip.is-disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Kartu area */
+    .area-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+      padding: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      box-shadow: var(--elev-1);
+      transition: transform var(--dur-base) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease);
+    }
+
+    .area-card:hover:not(:disabled),
+    .area-card.is-hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      box-shadow: var(--elev-2);
+    }
+
+    .area-card:active:not(:disabled),
+    .area-card.is-pressed {
+      transform: scale(0.985);
+    }
+
+    .area-card:disabled,
+    .area-card.is-disabled {
+      cursor: not-allowed;
+      opacity: 0.68;
+      box-shadow: none;
+    }
+
+    .area-card__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      background-color: var(--warm-fallback);
+      overflow: hidden;
+    }
+
+    .area-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-base) var(--ease);
+    }
+
+    .area-card:hover:not(:disabled) .area-card__media img,
+    .area-card.is-hover .area-card__media img {
+      transform: scale(1.03);
+    }
+
+    .area-card__badge {
+      position: absolute;
+      top: var(--sp-12);
+      left: var(--sp-12);
+    }
+
+    .area-card__body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-12);
+      padding: var(--sp-16) var(--sp-24);
+      min-height: 76px;
+    }
+
+    .area-card__title {
+      font-size: var(--fs-body);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .area-card__arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--ink);
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    }
+
+    .area-card:hover:not(:disabled) .area-card__arrow,
+    .area-card.is-hover .area-card__arrow {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Kontrol Voice Over */
+    .vo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      padding: var(--sp-4) var(--sp-12) var(--sp-4) var(--sp-4);
+      border-radius: var(--r-pill);
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      border: 1px solid rgba(248, 248, 248, 0.16);
+      max-width: 100%;
+    }
+
+    .vo-pill--light {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .vo-pill__track {
+      position: relative;
+      width: 88px;
+      height: 4px;
+      border-radius: var(--r-pill);
+      background-color: rgba(248, 248, 248, 0.28);
+      overflow: hidden;
+      flex-shrink: 1;
+    }
+
+    .vo-pill--light .vo-pill__track {
+      background-color: rgba(23, 23, 23, 0.16);
+    }
+
+    .vo-pill__fill {
+      height: 100%;
+      width: 36%;
+      background-color: var(--on-photo);
+      border-radius: var(--r-pill);
+      transition: width 150ms linear;
+    }
+
+    .vo-pill--light .vo-pill__fill {
+      background-color: var(--ink);
+    }
+
+    .vo-pill__text-btn {
+      min-height: 36px;
+      min-width: 44px;
+      padding: 6px var(--sp-12);
+      border-radius: var(--r-pill);
+      background-color: rgba(248, 248, 248, 0.14);
+      color: var(--on-photo);
+      font-size: var(--fs-pill);
+      font-weight: 600;
+      transition: background-color var(--dur-fast) var(--ease);
+    }
+
+    .vo-pill__text-btn:hover {
+      background-color: rgba(248, 248, 248, 0.26);
+    }
+
+    .vo-pill--light .vo-pill__text-btn {
+      background-color: var(--pill-off);
+      color: var(--ink);
+    }
+
+    .vo-pill.is-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       LAYAR A: PEMBUKA (DNA SLIDE SAMPUL PDF)
+       ===================================================================== */
+    .intro-layout {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: var(--sp-24);
+      padding-bottom: var(--sp-48);
+      gap: var(--sp-24);
+    }
+
+    .intro-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--sp-16);
+    }
+
+    /* Di mobile: foto di atas, konten di bawah sesuai spesifikasi */
+    .intro-stage {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: var(--sp-24);
+      align-items: center;
+    }
+
+    .intro-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--sp-16);
+      max-width: 600px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .intro-title-wrap {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      text-align: center;
+    }
+
+    .intro-photo-frame {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 38vh, 420px);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background-color: var(--warm-fallback);
+      box-shadow: var(--elev-2);
+    }
+
+    .intro-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .intro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--sp-12);
+      margin-top: var(--sp-8);
+    }
+
+    @media (min-width: 768px) {
+      .intro-layout {
+        padding-top: var(--sp-32);
+        padding-bottom: var(--sp-64);
+        justify-content: center;
+      }
+
+      .intro-stage {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      /* Judul raksasa menimpa tepi atas foto seperti sampul PDF tanpa terpotong */
+      .intro-title-wrap {
+        margin-bottom: calc(var(--fs-display) * -0.34);
+      }
+
+      .intro-title-wrap .t-display {
+        /* Pelindung halus agar huruf tetap terbaca jernih di tepi foto berwarna */
+        text-shadow: 0 2px 0 var(--bg), 0 -2px 0 var(--bg), 2px 0 0 var(--bg), -2px 0 0 var(--bg);
+      }
+
+      .intro-photo-frame {
+        height: clamp(260px, 42vh, 400px);
+        z-index: 2;
+      }
+
+      .intro-copy {
+        margin-top: var(--sp-24);
+      }
+    }
+
+    /* =====================================================================
+       LAYAR B: PILIH AREA
+       ===================================================================== */
+    .areas-page {
+      padding-top: var(--sp-32);
+      padding-bottom: 96px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--sp-48);
+    }
+
+    .areas-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-24);
+    }
+
+    .areas-header__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-16);
+    }
+
+    .floor-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-8);
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-24);
+      margin-top: var(--sp-24);
+    }
+
+    @media (min-width: 640px) {
+      .areas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .areas-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .areas-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-16);
+      padding-top: var(--sp-24);
+      border-top: 1px solid var(--line);
+    }
+
+    .areas-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-12);
+    }
+
+    /* =====================================================================
+       LAYAR C: TUR 360 (TAMPILAN WEB DI ATAS FOTO PANORAMA BERWARNA)
+       ===================================================================== */
+    .tour-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 360px;
+      overflow: hidden;
+      background-color: var(--warm-fallback);
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      background-position: 0px center;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .tour-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Elemen interaktif di dalam panorama 360 */
+    .pano-world {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .pano-pin {
+      position: absolute;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      padding: var(--sp-4);
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+    }
+
+    .pano-pin__dot {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-pill);
+      background-color: var(--ink);
+      color: var(--bg);
+      border: 2px solid var(--bg);
+      box-shadow: 0 2px 10px rgba(23, 23, 23, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .pano-pin__pulse {
+      position: absolute;
+      inset: -6px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--bg);
+      animation: pinPulse 2.2s var(--ease) infinite;
+      pointer-events: none;
+    }
+
+    .pano-pin__label {
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .pano-pin:hover .pano-pin__label,
+    .pano-pin:focus-visible .pano-pin__label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pano-arrow-hotspot {
+      position: absolute;
+      bottom: 24%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-4);
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      padding: var(--sp-8);
+    }
+
+    .pano-arrow-hotspot__label {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .pano-arrow-hotspot:hover .pano-arrow-hotspot__label,
+    .pano-arrow-hotspot:focus-visible .pano-arrow-hotspot__label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HUD Layar Tur */
+    .tour-hud-top {
+      position: absolute;
+      top: var(--sp-16);
+      left: var(--sp-16);
+      right: var(--sp-16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-12);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .tour-hud-top > * {
+      pointer-events: auto;
+    }
+
+    .tour-loc-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-8);
+      min-height: var(--touch-min);
+      padding: var(--sp-8) var(--sp-16);
+      border-radius: var(--r-pill);
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      border: 1px solid rgba(248, 248, 248, 0.16);
+      max-width: min(100%, 460px);
+    }
+
+    .tour-loc-pill__floor {
+      padding: 2px var(--sp-8);
+      border-radius: var(--r-pill);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .tour-loc-pill__name {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+    }
+
+    .tour-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-8);
+      flex-wrap: wrap;
+    }
+
+    .tour-hud-bottom {
+      position: absolute;
+      bottom: var(--sp-16);
+      left: var(--sp-16);
+      right: var(--sp-16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-12);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .tour-hud-bottom > * {
+      pointer-events: auto;
+    }
+
+    .tour-hint-pill {
+      transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+    }
+
+    .tour-hint-pill.is-hidden {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    .tour-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-12);
+      width: 100%;
+    }
+
+    @media (max-height: 440px) {
+      /* Penyesuaian lanskap 844x390 agar HUD tidak menumpuk */
+      .tour-hud-top {
+        top: var(--sp-8);
+        left: var(--sp-12);
+        right: var(--sp-12);
+      }
+      .tour-hud-bottom {
+        bottom: var(--sp-8);
+        gap: var(--sp-8);
+      }
+    }
+
+    /* =====================================================================
+       LAYAR D: SELESAI TUR
+       ===================================================================== */
+    .finish-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--sp-48);
+      padding-bottom: 96px;
+    }
+
+    .finish-card {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: var(--sp-32);
+      box-shadow: var(--elev-1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-24);
+    }
+
+    .finish-stat {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-12);
+      padding-bottom: var(--sp-24);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .finish-stat__num {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .finish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-8);
+    }
+
+    .finish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-12);
+      padding-top: var(--sp-8);
+    }
+
+    /* =====================================================================
+       PANEL OVERLAY (INFORMASI, BANTUAN, TENTANG)
+       ===================================================================== */
+    /* Panel Informasi tanpa scrim hitam penuh agar panorama tetap terlihat */
+    .info-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: none;
+    }
+
+    .info-overlay.is-open {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: var(--sp-12);
+    }
+
+    .info-sheet {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sheet);
+      box-shadow: var(--elev-2);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-16);
+      max-height: 78vh;
+      overflow-y: auto;
+      animation: sheetUp var(--dur-base) var(--ease);
+    }
+
+    .info-sheet__handle {
+      width: 40px;
+      height: 4px;
+      border-radius: var(--r-pill);
+      background-color: var(--pill-off);
+      margin: 0 auto var(--sp-4);
+    }
+
+    @media (min-width: 768px) {
+      .info-overlay.is-open {
+        align-items: center;
+        justify-content: flex-end;
+        padding: var(--sp-24);
+      }
+
+      .info-sheet {
+        max-width: 390px;
+        animation: cardSlideLeft var(--dur-base) var(--ease);
+      }
+
+      .info-sheet__handle {
+        display: none;
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-12);
+    }
+
+    /* Modal terpusat ringan untuk Bantuan dan Tentang */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(23, 23, 23, 0.36);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-16);
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      box-shadow: var(--elev-2);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-24);
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: sheetUp var(--dur-base) var(--ease);
+    }
+
+    .help-step-box {
+      padding: var(--sp-24);
+      border-radius: var(--r-card);
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-12);
+    }
+
+    .help-step-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--r-pill);
+      background-color: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-8);
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--r-pill);
+      background-color: var(--pill-off);
+      transition: width var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+    }
+
+    .step-dot.is-active {
+      width: 28px;
+      background-color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-12);
+      flex-wrap: wrap;
+    }
+
+    .about-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-12);
+    }
+
+    .about-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      padding-bottom: var(--sp-12);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* =====================================================================
+       SIMULASI CONTOH SCENE 360 & MODE CARDBOARD (VR DNA)
+       ===================================================================== */
+    .vr-page {
+      padding-top: var(--sp-32);
+      padding-bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-32);
+    }
+
+    .vr-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(420px, 68vh, 580px);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background-color: var(--warm-fallback);
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--elev-2);
+    }
+
+    /* Garis horizon mata untuk penempatan pin dan panel VR */
+    .vr-horizon-guide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46%;
+      border-top: 1px dashed rgba(248, 248, 248, 0.35);
+      pointer-events: none;
+    }
+
+    .vr-horizon-tag {
+      position: absolute;
+      right: var(--sp-16);
+      top: -22px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px var(--sp-8);
+      border-radius: var(--r-pill);
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+    }
+
+    /* 1. Panah lantai perspektif (rebah di lantai) */
+    .floor-arrow-btn {
+      position: absolute;
+      left: 26%;
+      bottom: 16%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-8);
+      min-width: 64px;
+      min-height: 64px;
+      padding: var(--sp-8);
+    }
+
+    .floor-chevrons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: perspective(360px) rotateX(58deg);
+      transform-origin: center bottom;
+      gap: 2px;
+    }
+
+    .floor-chevron {
+      width: 44px;
+      height: 20px;
+      animation: floorPulse 1.8s var(--ease) infinite;
+    }
+
+    .floor-chevron:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    .floor-chevron:nth-child(1) {
+      animation-delay: 0.44s;
+    }
+
+    .floor-arrow-btn__label {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .floor-arrow-btn:hover .floor-arrow-btn__label,
+    .floor-arrow-btn:focus-visible .floor-arrow-btn__label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 2. Pin Informasi setinggi mata */
+    .vr-pin-btn {
+      position: absolute;
+      left: 72%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-8);
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      padding: var(--sp-4);
+    }
+
+    .vr-pin-btn__label {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .vr-pin-btn:hover .vr-pin-btn__label,
+    .vr-pin-btn:focus-visible .vr-pin-btn__label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. Panel info melayang setinggi mata dalam VR */
+    .vr-floating-panel {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: min(320px, calc(100% - 32px));
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      border: 1.5px solid rgba(248, 248, 248, 0.28);
+      border-radius: var(--r-card);
+      padding: var(--sp-16);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-12);
+      box-shadow: var(--elev-2);
+      z-index: 4;
+    }
+
+    .vr-floating-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-8);
+    }
+
+    .vr-floating-panel__title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .vr-floating-panel__body {
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0;
+      color: rgba(248, 248, 248, 0.92);
+    }
+
+    .vr-floating-panel__actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-8);
+    }
+
+    /* 4. Dok VR di dekat kaki */
+    .vr-foot-dock {
+      position: absolute;
+      left: 50%;
+      bottom: var(--sp-16);
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-12);
+      padding: var(--sp-8) var(--sp-16);
+      border-radius: var(--r-pill);
+      background-color: var(--surface-on-photo);
+      border: 1px solid rgba(248, 248, 248, 0.22);
+      z-index: 5;
+    }
+
+    .vr-foot-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--on-photo);
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: var(--r-pill);
+      padding: 4px;
+    }
+
+    .vr-foot-item:hover {
+      background-color: rgba(248, 248, 248, 0.14);
+    }
+
+    /* 5. Kursor Gaze 1,5 detik */
+    .gaze-reticle {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .gaze-reticle__track {
+      fill: none;
+      stroke: rgba(23, 23, 23, 0.65);
+      stroke-width: 4;
+    }
+
+    .gaze-reticle__fill {
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 125.66;
+      stroke-dashoffset: 125.66;
+      transform: rotate(-90deg);
+      transform-origin: center;
+    }
+
+    .gaze-reticle.is-gazing .gaze-reticle__fill {
+      animation: gazeFill 1.5s linear forwards;
+    }
+
+    .vr-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-12);
+    }
+
+    /* Pratinjau Split Stereo Mode Cardboard (Mata Kiri & Mata Kanan) */
+    .stereo-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-16);
+    }
+
+    .stereo-frame {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+      background-color: #0E0E0E;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      padding: var(--sp-12);
+      gap: var(--sp-8);
+      align-items: stretch;
+    }
+
+    .stereo-divider {
+      background-color: rgba(248, 248, 248, 0.35);
+      width: 2px;
+      border-radius: var(--r-pill);
+    }
+
+    .stereo-eye {
+      position: relative;
+      height: clamp(190px, 30vw, 280px);
+      border-radius: 28px;
+      overflow: hidden;
+      background-color: var(--warm-fallback);
+      background-size: 112% 100%;
+      border: 2px solid rgba(248, 248, 248, 0.25);
+    }
+
+    .stereo-eye--left {
+      background-position: 46% center;
+    }
+
+    .stereo-eye--right {
+      background-position: 54% center;
+    }
+
+    .stereo-eye__label {
+      position: absolute;
+      top: var(--sp-8);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px var(--sp-8);
+      border-radius: var(--r-pill);
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .stereo-eye__panel {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: 78%;
+      background-color: var(--surface-on-photo);
+      color: var(--on-photo);
+      border: 1px solid rgba(248, 248, 248, 0.28);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 9px;
+      line-height: 1.35;
+      z-index: 2;
+    }
+
+    .stereo-eye__panel strong {
+      display: block;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    .stereo-eye__reticle {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-pill);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px #171717;
+      z-index: 4;
+    }
+
+    .stereo-eye__dock {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: var(--r-pill);
+      background-color: var(--surface-on-photo);
+    }
+
+    .stereo-eye__dock-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--on-photo);
+    }
+
+    /* =====================================================================
+       DOKUMENTASI KOMPONEN & VARIAN STATE
+       ===================================================================== */
+    .comp-page {
+      padding-top: var(--sp-32);
+      padding-bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-32);
+    }
+
+    .comp-group {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-16);
+    }
+
+    .comp-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: var(--sp-16);
+      align-items: start;
+    }
+
+    .comp-state-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-8);
+    }
+
+    .comp-state-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+    }
+
+    /* Simulasi state fokus eksplisit pada halaman dokumentasi komponen */
+    .is-focus-demo {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(248, 248, 248, 0.94);
+    }
+
+    /* Toast kecil */
+    .toast-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      padding: var(--sp-12) var(--sp-16);
+      border-radius: var(--r-pill);
+      background-color: var(--ink);
+      color: var(--bg);
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      box-shadow: var(--elev-2);
+    }
+
+    .toast-floating {
+      position: fixed;
+      top: var(--sp-24);
+      left: 50%;
+      transform: translate(-50%, -16px);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .toast-floating.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =====================================================================
+       GALERI LAYAR (TOOLBAR NETRAL POJOK BAWAH KIRI, BUKAN BAGIAN PRODUK)
+       ===================================================================== */
+    .gallery-dock {
+      position: fixed;
+      left: var(--sp-12);
+      bottom: var(--sp-12);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-8);
+      max-width: calc(100vw - 24px);
+    }
+
+    .gallery-panel {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: var(--sp-8);
+      background-color: #EFEFEF;
+      border: 1px solid #B5B5B5;
+      border-radius: 14px;
+      box-shadow: var(--elev-2);
+      max-width: min(560px, calc(100vw - 24px));
+    }
+
+    .gallery-panel.is-open {
+      display: flex;
+    }
+
+    .gallery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      min-height: var(--touch-min);
+      padding: 8px 14px;
+      border-radius: var(--r-pill);
+      background-color: #E5E5E5;
+      color: #171717;
+      border: 1px solid #A8A8A8;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--elev-1);
+    }
+
+    .gallery-toggle:hover {
+      background-color: #D9D9D9;
+    }
+
+    .gallery-item {
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #FFFFFF;
+      color: #171717;
+      border: 1px solid #C4C4C4;
+      white-space: nowrap;
+    }
+
+    .gallery-item:hover {
+      background-color: #DCDCDC;
+    }
+
+    .gallery-item.is-current {
+      background-color: #171717;
+      color: #FFFFFF;
+      border-color: #171717;
+    }
+
+    /* Keyframes */
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    @keyframes floorPulse {
+      0%, 100% { opacity: 0.45; transform: translateY(3px); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    @keyframes gazeFill {
+      from { stroke-dashoffset: 125.66; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardSlideLeft {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Presisi: titik penanda tepat di koordinatnya, label tidak ikut memengaruhi posisi */
+    .pano-pin,
+    .vr-pin-btn { justify-content: center; width: var(--touch-min); height: var(--touch-min); }
+
+    .pano-pin__label,
+    .vr-pin-btn__label,
+    .pano-arrow-hotspot__label,
+    .floor-arrow-btn__label {
+      position: absolute;
+      top: calc(100% + var(--sp-4));
+      left: 50%;
+      width: max-content;
+      max-width: 200px;
+      white-space: normal;
+      text-align: center;
+      translate: -50% 0;
+    }
+
+    /* Label panah muncul di atas agar tidak menabrak kontrol bawah */
+    .pano-arrow-hotspot__label,
+    .floor-arrow-btn__label { top: auto; bottom: calc(100% + var(--sp-4)); }
+
+    .area-card__media,
+    .area-card__title { display: block; }
+    .area-card__body { width: 100%; }
+
+    .area-card:focus-visible { box-shadow: 0 0 0 4px rgba(248, 248, 248, 0.94); }
+
+    /* Tampilan 36px, area sentuh 44px */
+    .icon-btn--sm { position: relative; width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+    .icon-btn--sm::after { content: ""; position: absolute; inset: -5px; }
+
+    .toast-floating { width: max-content; max-width: calc(100vw - 32px); }
+
+    .tour-stage { height: 100dvh; }
+
+    /* Beri ruang untuk tombol Galeri Layar di layar sempit */
+    @media (max-width: 719px) {
+      .tour-hud-bottom { bottom: 68px; }
+      .pano-arrow-hotspot { bottom: 34%; }
+      .info-overlay.is-open { padding-bottom: 68px; }
+    }
+
+    /* Hormati preferensi pengurangan gerak */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-root">Langsung ke konten utama</a>
+
+  <main id="main-root">
+    <!-- ===================================================================
+         LAYAR A: PEMBUKA
+         =================================================================== -->
+    <section id="screen-a" class="screen is-active" aria-labelledby="intro-title">
+      <div class="container intro-layout">
+        <div class="intro-header">
+          <span class="pill pill--active">UNIVERSITAS BRAWIJAYA</span>
+        </div>
+
+        <div class="intro-stage">
+          <div class="intro-title-wrap">
+            <h1 id="intro-title" class="t-display">MRP VIRTUAL TOUR</h1>
+          </div>
+
+          <div class="intro-photo-frame">
+            <img id="intro-hero-img" src="" alt="Panorama berwarna Halaman Depan Masjid Raden Patah Universitas Brawijaya dengan arsitektur bernuansa Majapahit">
+          </div>
+        </div>
+
+        <div class="intro-copy" style="margin-left:auto;margin-right:auto;">
+          <p class="t-caption" style="font-size: var(--fs-body); color: var(--ink);">
+            Jelajahi ruang demi ruang Masjid Raden Patah UB lewat panorama 360 derajat dari layar ponsel atau kacamata VR Cardboard.
+          </p>
+          <div class="intro-actions">
+            <button type="button" class="btn btn--primary" data-action="start-tour">
+              Mulai Tur
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn btn--secondary" data-action="go-areas">
+              Pilih Area
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LAYAR B: PILIH AREA
+         =================================================================== -->
+    <section id="screen-b" class="screen" aria-labelledby="areas-title">
+      <div class="container areas-page">
+        <div>
+          <header class="areas-header">
+            <div class="areas-header__top">
+              <div>
+                <span class="pill" style="margin-bottom: var(--sp-12);">MASJID RADEN PATAH UB</span>
+                <h1 id="areas-title" class="t-h1">PILIH AREA TUR</h1>
+              </div>
+              <button type="button" class="btn btn--secondary" data-action="go-intro">
+                <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                Kembali ke Pembuka
+              </button>
+            </div>
+
+            <div class="floor-tabs" role="tablist" aria-label="Pilih lantai masjid">
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-floor="Eksterior">Eksterior</button>
+              <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-floor="Lantai 1">Lantai 1</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-floor="Lantai 2">Lantai 2</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-floor="Bawah Tanah">Bawah Tanah</button>
+            </div>
+          </header>
+
+          <div id="areas-grid" class="areas-grid" role="tabpanel" aria-label="Daftar area masjid"></div>
+        </div>
+
+        <footer class="areas-footer">
+          <p class="t-caption">9 titik panorama aktif untuk prototipe P2.</p>
+          <div class="areas-footer__links">
+            <button type="button" class="btn btn--secondary" data-action="open-help">
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+              Bantuan
+            </button>
+            <button type="button" class="btn btn--secondary" data-action="open-about">
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              Tentang
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LAYAR C: TUR 360 (TAMPILAN WEB DI ATAS FOTO PANORAMA)
+         =================================================================== -->
+    <section id="screen-c" class="screen" aria-label="Tampilan Tur Panorama 360">
+      <div id="tour-stage" class="tour-stage" role="region" aria-label="Panorama 360 interaktif. Geser secara horizontal untuk melihat sekeliling.">
+        <!-- Hotspot interaktif di dalam dunia panorama -->
+        <div class="pano-world" id="pano-world">
+          <button type="button" id="tour-pin-info" class="pano-pin" aria-label="Buka informasi sejarah dan arsitektur masjid">
+            <span class="pano-pin__dot" aria-hidden="true">
+              <span class="pano-pin__pulse"></span>
+              i
+            </span>
+            <span class="pill pill--on-photo pano-pin__label">Sejarah &amp; Arsitektur</span>
+          </button>
+
+          <button type="button" id="tour-floor-next" class="pano-arrow-hotspot" aria-label="Pindah ke area berikutnya">
+            <span class="floor-chevrons" aria-hidden="true">
+              <svg class="floor-chevron" viewBox="0 0 44 20">
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="floor-chevron" viewBox="0 0 44 20">
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="floor-chevron" viewBox="0 0 44 20">
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span id="tour-next-label" class="pill pill--on-photo pano-arrow-hotspot__label">Lanjut Area</span>
+          </button>
+        </div>
+
+        <!-- HUD Atas -->
+        <div class="tour-hud-top">
+          <div class="tour-loc-pill" aria-live="polite">
+            <span id="tour-floor-badge" class="tour-loc-pill__floor">Lantai 1</span>
+            <span id="tour-room-name" class="tour-loc-pill__name">Teras dan Pintu Masuk Utama</span>
+          </div>
+
+          <div class="tour-hud-actions">
+            <button type="button" class="icon-btn icon-btn--on-photo" data-action="go-areas" aria-label="Menu pilih area" title="Menu area">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button type="button" id="tour-sound-btn" class="icon-btn icon-btn--on-photo" aria-label="Putar atau bisukan suara narasi" aria-pressed="false" title="Suara">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <button type="button" class="icon-btn icon-btn--on-photo" data-action="open-help" aria-label="Bantuan penggunaan" title="Bantuan">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            </button>
+            <button type="button" id="tour-fullscreen-btn" class="icon-btn icon-btn--on-photo" aria-label="Layar penuh" aria-pressed="false" title="Layar penuh">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- HUD Bawah -->
+        <div class="tour-hud-bottom">
+          <div id="tour-hint-pill" class="pill pill--on-photo tour-hint-pill">
+            <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8 22 12 18 16"/><path d="M6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            Geser untuk melihat sekeliling
+          </div>
+
+          <div class="tour-bottom-row">
+            <div class="vo-pill" role="region" aria-label="Kontrol narasi suara">
+              <button type="button" id="vo-play-btn" class="icon-btn icon-btn--on-photo icon-btn--sm" aria-label="Putar narasi suara">
+                <svg id="vo-play-icon" class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <div class="vo-pill__track" role="progressbar" aria-label="Progres narasi suara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="vo-progress-fill" class="vo-pill__fill" style="width: 0%;"></div>
+              </div>
+              <button type="button" id="vo-mute-btn" class="icon-btn icon-btn--on-photo icon-btn--sm" aria-label="Bisukan suara" aria-pressed="false">
+                <svg id="vo-mute-icon" class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <button type="button" id="vo-text-btn" class="vo-pill__text-btn" aria-label="Tampilkan teks narasi">
+                Teks
+              </button>
+            </div>
+
+            <button type="button" class="pill pill--on-photo" style="min-height:44px;padding:8px 16px;" data-action="finish-tour">
+              Selesai Tur
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LAYAR D: SELESAI TUR
+         =================================================================== -->
+    <section id="screen-d" class="screen" aria-labelledby="finish-title">
+      <div class="container finish-page">
+        <div class="finish-card">
+          <div>
+            <span class="pill pill--active" style="margin-bottom: var(--sp-12);">TUR SELESAI</span>
+            <h1 id="finish-title" class="t-h1">RINGKASAN KUNJUNGAN</h1>
+          </div>
+
+          <div class="finish-stat">
+            <span id="finish-count" class="finish-stat__num">3</span>
+            <div>
+              <p class="t-h2">Area Telah Dikunjungi</p>
+              <p class="t-caption">Dari total 9 titik utama Masjid Raden Patah UB.</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="t-caption" style="font-weight: 600; color: var(--ink); margin-bottom: var(--sp-12);">Daftar area yang sudah dibuka:</p>
+            <div id="finish-chips" class="finish-chips"></div>
+          </div>
+
+          <div class="finish-actions">
+            <button type="button" class="btn btn--primary" data-action="go-areas">
+              Jelajahi Area Lain
+            </button>
+            <button type="button" class="btn btn--secondary" data-action="restart-tour">
+              Ulangi dari Awal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LAYAR CONTOH SCENE 360 (DNA MODE VR & CARDBOARD)
+         =================================================================== -->
+    <section id="screen-vr" class="screen" aria-labelledby="vr-title">
+      <div class="container vr-page">
+        <header class="vr-toolbar">
+          <div>
+            <span class="pill pill--active" style="margin-bottom: var(--sp-8);">SIMULASI ELEMEN SCENE 360</span>
+            <h1 id="vr-title" class="t-h1">CONTOH SCENE &amp; MODE VR</h1>
+            <p class="t-caption" style="margin-top: var(--sp-8);">
+              Semua penanda dibedakan lewat bentuk, berkontras tinggi di atas foto terang maupun gelap, dan mendukung tatapan mata 1,5 detik.
+            </p>
+          </div>
+          <button type="button" id="trigger-gaze-btn" class="btn btn--primary">
+            <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>
+            Simulasikan Gaze 1,5 dtk
+          </button>
+        </header>
+
+        <!-- 1. Tampilan Interaktif Scene 360 Penuh -->
+        <div id="vr-stage" class="vr-stage" role="region" aria-label="Pratinjau elemen interaktif di dalam scene 360">
+          <div class="vr-horizon-guide" aria-hidden="true">
+            <span class="vr-horizon-tag">Garis Horizon (Setinggi Mata)</span>
+          </div>
+
+          <!-- Elemen 1: Panah Lantai dengan transform perspektif -->
+          <button type="button" class="floor-arrow-btn" aria-label="Panah lantai menuju Lobi Dalam (Pintu Selatan)">
+            <span class="floor-chevrons" aria-hidden="true">
+              <svg class="floor-chevron" viewBox="0 0 44 20">
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="floor-chevron" viewBox="0 0 44 20">
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="floor-chevron" viewBox="0 0 44 20">
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16 L22 4 L40 16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="pill pill--on-photo floor-arrow-btn__label">Lobi Dalam (Pintu Selatan)</span>
+          </button>
+
+          <!-- Elemen 2: Pin Informasi setinggi mata -->
+          <button type="button" class="vr-pin-btn" aria-label="Pin informasi: Arsitektur Majapahit">
+            <span class="pano-pin__dot" aria-hidden="true">
+              <span class="pano-pin__pulse"></span>
+              i
+            </span>
+            <span class="pill pill--on-photo vr-pin-btn__label">Arsitektur Majapahit</span>
+          </button>
+
+          <!-- Elemen 3: Panel Info melayang setinggi mata dalam VR -->
+          <div id="vr-floating-panel" class="vr-floating-panel" role="dialog" aria-label="Panel informasi di dalam VR">
+            <div class="vr-floating-panel__head">
+              <span class="pill" style="background:rgba(248,248,248,0.16);color:#F8F8F8;padding:4px 10px;">INFO VR</span>
+              <button type="button" id="vr-panel-close" class="icon-btn icon-btn--on-photo" aria-label="Tutup panel VR">
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <h2 class="vr-floating-panel__title">Masjid Raden Patah UB</h2>
+            <p class="vr-floating-panel__body">
+              Berdiri sejak 1975 dan direnovasi besar pada 2010 sampai 2018 oleh Ir. Ali Sukirno (FT UB) dengan memadukan gaya tradisional Majapahit dan modern.
+            </p>
+            <div class="vr-floating-panel__actions">
+              <button type="button" id="vr-audio-btn" class="btn" style="background:#F8F8F8;color:#171717;padding:8px 16px;">
+                <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Putar Suara
+              </button>
+            </div>
+          </div>
+
+          <!-- Elemen 5: Kursor Gaze dengan animasi pengisian 1,5 detik -->
+          <svg id="gaze-reticle" class="gaze-reticle" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="gaze-reticle__track" cx="24" cy="24" r="20"/>
+            <circle class="gaze-reticle__fill" cx="24" cy="24" r="20"/>
+            <circle cx="24" cy="24" r="3" fill="#FFFFFF" stroke="#171717" stroke-width="1.5"/>
+          </svg>
+
+          <!-- Elemen 4: Dok VR di dekat kaki -->
+          <nav class="vr-foot-dock" aria-label="Dok navigasi VR di bawah kaki">
+            <button type="button" class="vr-foot-item" data-action="go-areas">
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>Menu</span>
+            </button>
+            <button type="button" class="vr-foot-item" id="vr-dock-sound">
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Suara</span>
+            </button>
+            <button type="button" class="vr-foot-item" data-action="go-tour">
+              <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Kembali</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Pratinjau Split Stereo Cardboard (Mata Kiri dan Mata Kanan berdampingan) -->
+        <section class="stereo-card" aria-labelledby="stereo-title">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-12);">
+            <div>
+              <h2 id="stereo-title" class="t-h2">Pratinjau Mode VR Cardboard (Split Stereo)</h2>
+              <p class="t-caption">Tampilan mata kiri dan mata kanan berdampingan dengan paralaks horizontal dan kursor gaze di tengah sumbu pandang.</p>
+            </div>
+            <span class="pill">Lanskap 844 x 390</span>
+          </div>
+
+          <div class="stereo-frame" role="img" aria-label="Pratinjau split stereo mode Cardboard menampilkan pandangan mata kiri dan mata kanan secara berdampingan">
+            <div class="stereo-eye stereo-eye--left" id="stereo-left">
+              <span class="stereo-eye__label">Mata Kiri</span>
+              <div class="stereo-eye__panel">
+                <strong>Masjid Raden Patah UB</strong>
+                Berdiri sejak 1975 dan direnovasi besar pada 2010 sampai 2018...
+              </div>
+              <span class="stereo-eye__reticle" aria-hidden="true"></span>
+              <div class="stereo-eye__dock" aria-hidden="true">
+                <span class="stereo-eye__dock-dot"></span>
+                <span class="stereo-eye__dock-dot"></span>
+                <span class="stereo-eye__dock-dot"></span>
+              </div>
+            </div>
+
+            <div class="stereo-divider" aria-hidden="true"></div>
+
+            <div class="stereo-eye stereo-eye--right" id="stereo-right">
+              <span class="stereo-eye__label">Mata Kanan</span>
+              <div class="stereo-eye__panel">
+                <strong>Masjid Raden Patah UB</strong>
+                Berdiri sejak 1975 dan direnovasi besar pada 2010 sampai 2018...
+              </div>
+              <span class="stereo-eye__reticle" aria-hidden="true"></span>
+              <div class="stereo-eye__dock" aria-hidden="true">
+                <span class="stereo-eye__dock-dot"></span>
+                <span class="stereo-eye__dock-dot"></span>
+                <span class="stereo-eye__dock-dot"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DOKUMENTASI KOMPONEN & VARIAN STATE
+         =================================================================== -->
+    <section id="screen-comp" class="screen" aria-labelledby="comp-title">
+      <div class="container comp-page">
+        <header>
+          <span class="pill pill--active" style="margin-bottom: var(--sp-12);">SISTEM DESAIN MONOKROM</span>
+          <h1 id="comp-title" class="t-h1">DOKUMENTASI KOMPONEN</h1>
+          <p class="t-caption" style="margin-top: var(--sp-8);">
+            Setiap komponen menampilkan lima kondisi interaksi: default, hover, fokus, ditekan, dan nonaktif.
+          </p>
+        </header>
+
+        <!-- 1. Tombol Primer -->
+        <article class="comp-group">
+          <h2 class="t-h2">1. Tombol Primer</h2>
+          <div class="comp-row">
+            <div class="comp-state-item"><span class="comp-state-label">Default</span><button type="button" class="btn btn--primary">Mulai Tur</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Hover</span><button type="button" class="btn btn--primary is-hover">Mulai Tur</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Fokus</span><button type="button" class="btn btn--primary is-focus-demo">Mulai Tur</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Ditekan</span><button type="button" class="btn btn--primary is-pressed">Mulai Tur</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Nonaktif</span><button type="button" class="btn btn--primary" disabled>Mulai Tur</button></div>
+          </div>
+        </article>
+
+        <!-- 2. Tombol Sekunder -->
+        <article class="comp-group">
+          <h2 class="t-h2">2. Tombol Sekunder</h2>
+          <div class="comp-row">
+            <div class="comp-state-item"><span class="comp-state-label">Default</span><button type="button" class="btn btn--secondary">Pilih Area</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Hover</span><button type="button" class="btn btn--secondary is-hover">Pilih Area</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Fokus</span><button type="button" class="btn btn--secondary is-focus-demo">Pilih Area</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Ditekan</span><button type="button" class="btn btn--secondary is-pressed">Pilih Area</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Nonaktif</span><button type="button" class="btn btn--secondary" disabled>Pilih Area</button></div>
+          </div>
+        </article>
+
+        <!-- 3. Tombol Ikon Bulat -->
+        <article class="comp-group">
+          <h2 class="t-h2">3. Tombol Ikon Bulat (44px)</h2>
+          <div class="comp-row">
+            <div class="comp-state-item">
+              <span class="comp-state-label">Default</span>
+              <button type="button" class="icon-btn" aria-label="Contoh ikon default"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+            <div class="comp-state-item">
+              <span class="comp-state-label">Hover</span>
+              <button type="button" class="icon-btn is-hover" aria-label="Contoh ikon hover"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+            <div class="comp-state-item">
+              <span class="comp-state-label">Fokus</span>
+              <button type="button" class="icon-btn is-focus-demo" aria-label="Contoh ikon fokus"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+            <div class="comp-state-item">
+              <span class="comp-state-label">Ditekan</span>
+              <button type="button" class="icon-btn is-pressed" aria-label="Contoh ikon ditekan"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+            <div class="comp-state-item">
+              <span class="comp-state-label">Nonaktif</span>
+              <button type="button" class="icon-btn" disabled aria-label="Contoh ikon nonaktif"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Pil Tab -->
+        <article class="comp-group">
+          <h2 class="t-h2">4. Pil Tab</h2>
+          <div class="comp-row">
+            <div class="comp-state-item"><span class="comp-state-label">Default (Aktif)</span><button type="button" class="pill-tab is-active">Lantai 1</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Default (Pasif)</span><button type="button" class="pill-tab">Lantai 2</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Hover</span><button type="button" class="pill-tab is-hover">Eksterior</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Fokus</span><button type="button" class="pill-tab is-focus-demo">Bawah Tanah</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Ditekan / Nonaktif</span><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="pill-tab is-pressed">Tekan</button><button type="button" class="pill-tab" disabled>Tutup</button></div></div>
+          </div>
+        </article>
+
+        <!-- 5. Pil Label & 7. Chip Lokasi -->
+        <article class="comp-group">
+          <h2 class="t-h2">5. Pil Label &amp; 6. Chip Lokasi</h2>
+          <div class="comp-row">
+            <div class="comp-state-item"><span class="comp-state-label">Pil Aktif</span><span class="pill pill--active">UNIVERSITAS BRAWIJAYA</span></div>
+            <div class="comp-state-item"><span class="comp-state-label">Pil Pasif</span><span class="pill">MRP Virtual Tour</span></div>
+            <div class="comp-state-item"><span class="comp-state-label">Chip Default</span><button type="button" class="chip">Lobi Dalam</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Chip Hover / Fokus</span><button type="button" class="chip is-hover is-focus-demo">Ruang Salat</button></div>
+            <div class="comp-state-item"><span class="comp-state-label">Chip Ditekan / Nonaktif</span><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="chip is-pressed">Balkon</button><button type="button" class="chip" disabled>Kubah</button></div></div>
+          </div>
+        </article>
+
+        <!-- 7. Kartu Area -->
+        <article class="comp-group">
+          <h2 class="t-h2">7. Kartu Area (Thumbnail Berwarna 2:1)</h2>
+          <div class="comp-row" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));">
+            <div class="comp-state-item" style="width:100%;">
+              <span class="comp-state-label">Default</span>
+              <button type="button" class="area-card">
+                <span class="area-card__media">
+                  <img class="comp-thumb-img" src="" alt="Thumbnail Halaman Depan Selatan">
+                  <span class="pill pill--on-photo area-card__badge">Eksterior</span>
+                </span>
+                <span class="area-card__body">
+                  <span class="area-card__title">Halaman Depan (Selatan)</span>
+                  <span class="area-card__arrow" aria-hidden="true"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </span>
+              </button>
+            </div>
+            <div class="comp-state-item" style="width:100%;">
+              <span class="comp-state-label">Hover &amp; Fokus</span>
+              <button type="button" class="area-card is-hover is-focus-demo">
+                <span class="area-card__media">
+                  <img class="comp-thumb-img" src="" alt="Thumbnail Teras Utama">
+                  <span class="pill pill--on-photo area-card__badge">Lantai 1</span>
+                </span>
+                <span class="area-card__body">
+                  <span class="area-card__title">Teras dan Pintu Masuk Utama</span>
+                  <span class="area-card__arrow" aria-hidden="true"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                </span>
+              </button>
+            </div>
+            <div class="comp-state-item" style="width:100%;">
+              <span class="comp-state-label">Nonaktif (Segera Hadir)</span>
+              <button type="button" class="area-card" disabled>
+                <span class="area-card__media">
+                  <img class="comp-thumb-img" src="" alt="Thumbnail area belum tersedia">
+                  <span class="pill area-card__badge">Segera hadir</span>
+                </span>
+                <span class="area-card__body">
+                  <span class="area-card__title">Ruang Perpustakaan &amp; Arsip</span>
+                  <span class="area-card__arrow" aria-hidden="true"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Kontrol Voice Over, 9. Bottom Sheet, 10. Toast Kecil -->
+        <article class="comp-group">
+          <h2 class="t-h2">8. Kontrol Voice Over, 9. Bottom Sheet, 10. Toast Kecil</h2>
+          <div class="comp-row" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));">
+            <div class="comp-state-item">
+              <span class="comp-state-label">Kontrol Voice Over (Aktif &amp; Nonaktif)</span>
+              <div class="vo-pill">
+                <button type="button" class="icon-btn icon-btn--on-photo icon-btn--sm" aria-label="Putar contoh"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+                <div class="vo-pill__track"><div class="vo-pill__fill" style="width:45%;"></div></div>
+                <button type="button" class="icon-btn icon-btn--on-photo icon-btn--sm" aria-label="Suara contoh"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                <button type="button" class="vo-pill__text-btn">Teks</button>
+              </div>
+              <div class="vo-pill is-disabled" aria-disabled="true">
+                <button type="button" class="icon-btn icon-btn--on-photo icon-btn--sm" disabled aria-label="Putar nonaktif"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+                <div class="vo-pill__track"><div class="vo-pill__fill" style="width:0%;"></div></div>
+                <button type="button" class="vo-pill__text-btn" disabled>Teks</button>
+              </div>
+            </div>
+
+            <div class="comp-state-item" style="width:100%;">
+              <span class="comp-state-label">Pratinjau Bottom Sheet (Mobile)</span>
+              <div class="info-sheet" style="max-height:none;animation:none;box-shadow:var(--elev-1);">
+                <div class="info-sheet__handle" aria-hidden="true"></div>
+                <div class="panel-head">
+                  <div>
+                    <span class="pill" style="margin-bottom:6px;">SEJARAH</span>
+                    <h3 class="t-h2" style="font-size:1rem;">Masjid Raden Patah UB</h3>
+                  </div>
+                  <button type="button" class="icon-btn" aria-label="Tutup contoh bottom sheet"><svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                </div>
+                <p class="t-caption">Berdiri sejak 1975 dan direnovasi besar pada 2010 sampai 2018.</p>
+              </div>
+            </div>
+
+            <div class="comp-state-item">
+              <span class="comp-state-label">Toast Kecil</span>
+              <div class="toast-inline">
+                <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Narasi suara dimulai
+              </div>
+              <button type="button" class="btn btn--secondary" id="demo-toast-btn">Uji Toast Mengambang</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       OVERLAY 1: PANEL INFORMASI (BOTTOM SHEET DI HP, KARTU SAMPING DI DESKTOP)
+       ===================================================================== -->
+  <div id="panel-info" class="info-overlay" role="dialog" aria-modal="false" aria-labelledby="info-panel-title" aria-hidden="true">
+    <div class="info-sheet">
+      <div class="info-sheet__handle" aria-hidden="true"></div>
+      <div class="panel-head">
+        <div>
+          <span id="info-panel-cat" class="pill" style="margin-bottom: var(--sp-8);">SEJARAH &amp; ARSITEKTUR</span>
+          <h2 id="info-panel-title" class="t-h2">Masjid Raden Patah UB</h2>
+        </div>
+        <button type="button" id="info-close-btn" class="icon-btn" aria-label="Tutup panel informasi">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <p id="info-panel-text" style="margin:0;color:var(--ink);line-height:1.6;">
+        Masjid Raden Patah UB berdiri sejak 1975 dan direnovasi besar pada 2010 sampai 2018 oleh Ir. Ali Sukirno (FT UB) dengan memadukan gaya tradisional Majapahit dan modern.
+      </p>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);padding-top:var(--sp-8);border-top:1px solid var(--line);">
+        <div class="vo-pill vo-pill--light" style="width:100%;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:var(--sp-8);">
+            <button type="button" id="info-vo-play" class="icon-btn icon-btn--inverted icon-btn--sm" aria-label="Putar suara dari panel informasi">
+              <svg id="info-vo-icon" class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <span class="t-caption" style="font-weight:600;color:var(--ink);">Dengarkan Narasi</span>
+          </div>
+          <div class="vo-pill__track" style="width:96px;">
+            <div id="info-vo-progress" class="vo-pill__fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       OVERLAY 2: BANTUAN (ONBOARDING 3 LANGKAH)
+       ===================================================================== -->
+  <div id="panel-help" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <div>
+          <span class="pill pill--active" style="margin-bottom: var(--sp-8);">PANDUAN TUR</span>
+          <h2 id="help-title" class="t-h2">Cara Menggunakan Tur 360</h2>
+        </div>
+        <button type="button" id="help-close-btn" class="icon-btn" aria-label="Tutup panduan bantuan">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="help-step-content" class="help-step-box"></div>
+
+      <div class="modal-actions">
+        <div class="step-dots" aria-label="Indikator langkah">
+          <span class="step-dot is-active" data-step-dot="0"></span>
+          <span class="step-dot" data-step-dot="1"></span>
+          <span class="step-dot" data-step-dot="2"></span>
+        </div>
+        <div style="display:flex;gap:var(--sp-8);">
+          <button type="button" id="help-prev-btn" class="btn btn--secondary">Sebelumnya</button>
+          <button type="button" id="help-next-btn" class="btn btn--primary">Lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       OVERLAY 3: TENTANG
+       ===================================================================== -->
+  <div id="panel-about" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <div>
+          <span class="pill pill--active" style="margin-bottom: var(--sp-8);">TENTANG PROYEK</span>
+          <h2 id="about-title" class="t-h2">MRP Virtual Tour</h2>
+        </div>
+        <button type="button" id="about-close-btn" class="icon-btn" aria-label="Tutup informasi tentang proyek">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <ul class="about-list">
+        <li class="about-row">
+          <span class="t-caption">Nama Proyek</span>
+          <strong>MRP Virtual Tour (Tur Panorama 360 Masjid Raden Patah)</strong>
+        </li>
+        <li class="about-row">
+          <span class="t-caption">Mata Kuliah</span>
+          <strong>Realitas Terkembang</strong>
+        </li>
+        <li class="about-row">
+          <span class="t-caption">Tim Pengembang</span>
+          <strong>Farras, Naufan, Alden, Rifki</strong>
+        </li>
+        <li class="about-row">
+          <span class="t-caption">Institusi</span>
+          <strong>Teknik Informatika UB 2026</strong>
+        </li>
+      </ul>
+
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" id="about-ok-btn" class="btn btn--primary">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast global -->
+  <div id="toast" class="toast-inline toast-floating" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       GALERI LAYAR (TOOLBAR NETRAL POJOK BAWAH KIRI, BUKAN BAGIAN PRODUK)
+       ===================================================================== -->
+  <aside class="gallery-dock" aria-label="Galeri Layar untuk inspeksi desain">
+    <div id="gallery-panel" class="gallery-panel" role="navigation" aria-label="Pilih layar referensi">
+      <button type="button" class="gallery-item is-current" data-gallery="screen-a">A: Pembuka</button>
+      <button type="button" class="gallery-item" data-gallery="screen-b">B: Pilih Area</button>
+      <button type="button" class="gallery-item" data-gallery="screen-c">C: Tur</button>
+      <button type="button" class="gallery-item" data-gallery="screen-d">D: Selesai</button>
+      <button type="button" class="gallery-item" data-gallery="panel-info">Panel Info</button>
+      <button type="button" class="gallery-item" data-gallery="panel-help">Bantuan</button>
+      <button type="button" class="gallery-item" data-gallery="panel-about">Tentang</button>
+      <button type="button" class="gallery-item" data-gallery="screen-vr">Contoh Scene (VR)</button>
+      <button type="button" class="gallery-item" data-gallery="screen-comp">Komponen</button>
+    </div>
+    <button type="button" id="gallery-toggle" class="gallery-toggle" aria-expanded="false" aria-controls="gallery-panel">
+      <svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      Galeri Layar
+    </button>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+         GENERATOR FOTO PANORAMA BERWARNA PENUH (TANPA ASET EKSTERNAL)
+         Alasan: Menjamin setiap foto thumbnail dan panorama 360 selalu
+         tampil penuh warna dan realistis secara luring dalam satu file.
+         =================================================================== */
+      function paintPanoramaDataUrl(theme) {
+        const w = 1600;
+        const h = 640;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        if (theme === 'eksterior') {
+          // Langit cerah dan halaman paving UB dengan fasad bata Majapahit MRP
+          const sky = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+          sky.addColorStop(0, '#5FA8D3');
+          sky.addColorStop(1, '#DCEEF8');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h * 0.56);
+
+          // Paving halaman depan
+          const ground = ctx.createLinearGradient(0, h * 0.56, 0, h);
+          ground.addColorStop(0, '#8C857B');
+          ground.addColorStop(1, '#58534D');
+          ctx.fillStyle = ground;
+          ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+          // Pola garis paving lengkung
+          ctx.strokeStyle = 'rgba(245, 240, 232, 0.35)';
+          ctx.lineWidth = 4;
+          for (let i = 0; i < 12; i++) {
+            ctx.beginPath();
+            ctx.arc(w * 0.5, h * 0.85, 120 + i * 55, Math.PI, 0);
+            ctx.stroke();
+          }
+
+          // Bangunan bata merah terakota khas Majapahit MRP UB
+          ctx.fillStyle = '#B25236';
+          ctx.fillRect(w * 0.22, h * 0.28, w * 0.56, h * 0.28);
+          // Menara gapura kanan
+          ctx.fillStyle = '#9E4229';
+          ctx.fillRect(w * 0.64, h * 0.14, w * 0.12, h * 0.42);
+          ctx.fillStyle = '#C96846';
+          ctx.fillRect(w * 0.42, h * 0.21, w * 0.16, h * 0.35);
+
+          // Kaca pintu masuk utama
+          ctx.fillStyle = '#2B414D';
+          ctx.fillRect(w * 0.46, h * 0.36, w * 0.08, h * 0.2);
+
+          // Pepohonan hijau di kiri dan kanan halaman
+          const trees = [120, 240, 1340, 1460];
+          trees.forEach(function (tx, idx) {
+            ctx.fillStyle = idx % 2 === 0 ? '#2E6F40' : '#3C844E';
+            ctx.beginPath();
+            ctx.arc(tx, h * 0.38, 95, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#5B402D';
+            ctx.fillRect(tx - 10, h * 0.42, 20, h * 0.14);
+          });
+        } else if (theme === 'teras') {
+          // Teras dengan karpet merah dan pintu kaca melengkung MRP
+          const ceiling = ctx.createLinearGradient(0, 0, 0, h * 0.3);
+          ceiling.addColorStop(0, '#593A27');
+          ceiling.addColorStop(1, '#8C5B3E');
+          ctx.fillStyle = ceiling;
+          ctx.fillRect(0, 0, w, h * 0.3);
+
+          // Dinding marmer krem dan kaca
+          ctx.fillStyle = '#E6DDD0';
+          ctx.fillRect(0, h * 0.3, w, h * 0.32);
+
+          // Karpet merah masuk masjid (sesuai foto referensi halaman 6 PDF)
+          const floor = ctx.createLinearGradient(0, h * 0.62, 0, h);
+          floor.addColorStop(0, '#D4CFC7');
+          floor.addColorStop(1, '#A6A096');
+          ctx.fillStyle = floor;
+          ctx.fillRect(0, h * 0.62, w, h * 0.38);
+
+          ctx.fillStyle = '#9E1F24';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.84, 340, 110, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pintu kaca berbingkai gelap
+          ctx.fillStyle = '#212D33';
+          for (let x = 220; x < 1380; x += 145) {
+            ctx.fillRect(x, h * 0.28, 120, h * 0.34);
+            ctx.fillStyle = '#537380';
+            ctx.fillRect(x + 10, h * 0.3, 100, h * 0.3);
+            ctx.fillStyle = '#212D33';
+          }
+        } else if (theme === 'salat') {
+          // Ruang Salat Utama: atap kayu hangat, lampu, dan karpet biru toska garis saf emas
+          const roof = ctx.createLinearGradient(0, 0, 0, h * 0.36);
+          roof.addColorStop(0, '#4A2C1D');
+          roof.addColorStop(1, '#784A32');
+          ctx.fillStyle = roof;
+          ctx.fillRect(0, 0, w, h * 0.36);
+
+          // Dinding & jendela cahaya biru hangat
+          ctx.fillStyle = '#E8DFD1';
+          ctx.fillRect(0, h * 0.36, w, h * 0.22);
+          ctx.fillStyle = '#7DBCE0';
+          for (let x = 80; x < w; x += 180) {
+            ctx.fillRect(x, h * 0.36, 110, 56);
+          }
+
+          // Mihrab dan pintu kayu tengah
+          ctx.fillStyle = '#593A28';
+          ctx.fillRect(w * 0.45, h * 0.34, w * 0.1, h * 0.24);
+          ctx.fillStyle = '#C99E54';
+          ctx.fillRect(w * 0.48, h * 0.37, w * 0.04, h * 0.19);
+
+          // Karpet biru toska dengan garis saf emas (sesuai foto kanan halaman 6 PDF)
+          const carpet = ctx.createLinearGradient(0, h * 0.58, 0, h);
+          carpet.addColorStop(0, '#0E7B8C');
+          carpet.addColorStop(1, '#085663');
+          ctx.fillStyle = carpet;
+          ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+          ctx.strokeStyle = '#D9A74A';
+          ctx.lineWidth = 6;
+          for (let y = h * 0.64; y < h; y += 56) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.bezierCurveTo(w * 0.3, y + 36, w * 0.7, y + 36, w, y);
+            ctx.stroke();
+          }
+        } else if (theme === 'wudhu') {
+          // Area wudhu keramik batu alam hangat dan aksen air biru jernih
+          ctx.fillStyle = '#DCD3C5';
+          ctx.fillRect(0, 0, w, h * 0.55);
+          ctx.fillStyle = '#A99C8B';
+          ctx.fillRect(0, h * 0.55, w, h * 0.45);
+          ctx.fillStyle = '#3C8EAD';
+          ctx.fillRect(0, h * 0.58, w, 46);
+          ctx.fillStyle = '#6B4E3B';
+          for (let x = 140; x < w; x += 260) {
+            ctx.fillRect(x, 0, 48, h * 0.62);
+          }
+        } else if (theme === 'balkon') {
+          // Balkon lantai 2 memandang void kubah kayu dan karpet toska di bawah
+          ctx.fillStyle = '#6B402B';
+          ctx.fillRect(0, 0, w, h * 0.34);
+          ctx.fillStyle = '#0D7484';
+          ctx.fillRect(0, h * 0.34, w, h * 0.38);
+          // Pagar balkon kayu & kaca
+          ctx.fillStyle = '#D6CBB8';
+          ctx.fillRect(0, h * 0.72, w, h * 0.28);
+          ctx.fillStyle = '#3B281E';
+          ctx.fillRect(0, h * 0.56, w, 14);
+        } else {
+          // Bawah tanah: Aula diskusi dan pengajian berpanel kayu hangat
+          const wall = ctx.createLinearGradient(0, 0, 0, h);
+          wall.addColorStop(0, '#EFE6D8');
+          wall.addColorStop(0.58, '#C8B092');
+          wall.addColorStop(1, '#7E644C');
+          ctx.fillStyle = wall;
+          ctx.fillRect(0, 0, w, h);
+
+          // Panel lampu hangat
+          ctx.fillStyle = '#FFF3D6';
+          for (let x = 180; x < w; x += 320) {
+            ctx.fillRect(x, h * 0.14, 140, 26);
+          }
+          // Karpet cokelat hangat aula
+          ctx.fillStyle = '#8F4D35';
+          ctx.fillRect(0, h * 0.62, w, h * 0.38);
+        }
+
+        return canvas.toDataURL('image/jpeg', 0.85);
+      }
+
+      const THEMES = {
+        eksterior: paintPanoramaDataUrl('eksterior'),
+        teras: paintPanoramaDataUrl('teras'),
+        salat: paintPanoramaDataUrl('salat'),
+        wudhu: paintPanoramaDataUrl('wudhu'),
+        balkon: paintPanoramaDataUrl('balkon'),
+        aula: paintPanoramaDataUrl('aula')
+      };
+
+      /* ===================================================================
+         DATA CONTOH PERSIS SESUAI SPESIFIKASI
+         =================================================================== */
+      const INFO_TEXT = 'Masjid Raden Patah UB berdiri sejak 1975 dan direnovasi besar pada 2010 sampai 2018 oleh Ir. Ali Sukirno (FT UB) dengan memadukan gaya tradisional Majapahit dan modern.';
+
+      const AREAS = [
+        {
+          id: 'halaman-depan',
+          floor: 'Eksterior',
+          name: 'Halaman Depan (Selatan)',
+          image: THEMES.eksterior,
+          available: true,
+          nextId: 'teras-utama'
+        },
+        {
+          id: 'teras-utama',
+          floor: 'Lantai 1',
+          name: 'Teras dan Pintu Masuk Utama',
+          image: THEMES.teras,
+          available: true,
+          nextId: 'lobi-dalam'
+        },
+        {
+          id: 'lobi-dalam',
+          floor: 'Lantai 1',
+          name: 'Lobi Dalam (Pintu Selatan)',
+          image: THEMES.teras,
+          available: true,
+          nextId: 'salat-putri'
+        },
+        {
+          id: 'salat-putri',
+          floor: 'Lantai 1',
+          name: 'Ruang Salat Utama (Selatan, Putri)',
+          image: THEMES.salat,
+          available: true,
+          nextId: 'salat-putra'
+        },
+        {
+          id: 'salat-putra',
+          floor: 'Lantai 1',
+          name: 'Ruang Salat Utama (Utara, Putra)',
+          image: THEMES.salat,
+          available: true,
+          nextId: 'area-wudhu'
+        },
+        {
+          id: 'area-wudhu',
+          floor: 'Lantai 1',
+          name: 'Area Wudhu dan Akses Sayap',
+          image: THEMES.wudhu,
+          available: true,
+          nextId: 'salat-balkon'
+        },
+        {
+          id: 'perpustakaan-arsip',
+          floor: 'Lantai 1',
+          name: 'Ruang Perpustakaan dan Arsip',
+          image: THEMES.aula,
+          available: false,
+          nextId: null
+        },
+        {
+          id: 'salat-balkon',
+          floor: 'Lantai 2',
+          name: 'Ruang Salat Balkon',
+          image: THEMES.balkon,
+          available: true,
+          nextId: 'balkon-void'
+        },
+        {
+          id: 'balkon-void',
+          floor: 'Lantai 2',
+          name: 'Balkon Lantai 2 (Void)',
+          image: THEMES.balkon,
+          available: true,
+          nextId: 'aula-diskusi'
+        },
+        {
+          id: 'aula-diskusi',
+          floor: 'Bawah Tanah',
+          name: 'Aula Diskusi dan Pengajian',
+          image: THEMES.aula,
+          available: true,
+          nextId: 'halaman-depan'
+        }
+      ];
+
+      /* ===================================================================
+         STATE APLIKASI (DI MEMORI SAJA, TANPA STORAGE BROWSER)
+         =================================================================== */
+      const state = {
+        activeScreen: 'screen-a',
+        selectedFloor: 'Lantai 1',
+        currentAreaId: 'teras-utama',
+        visitedIds: ['halaman-depan', 'teras-utama', 'salat-putri'],
+        hasEnteredTourOnce: false,
+        hasDraggedPanorama: false,
+        panoX: -220,
+        isDragging: false,
+        dragStartX: 0,
+        dragOriginPanoX: 0,
+        voPlaying: false,
+        voMuted: false,
+        voProgress: 0,
+        voTimer: null,
+        helpStep: 0,
+        toastTimer: null
+      };
+
+      /* ===================================================================
+         ELEMEN DOM UTAMA
+         =================================================================== */
+      const screens = document.querySelectorAll('.screen');
+      const areasGrid = document.getElementById('areas-grid');
+      const floorTabs = document.querySelectorAll('[data-floor]');
+      const tourStage = document.getElementById('tour-stage');
+      const tourFloorBadge = document.getElementById('tour-floor-badge');
+      const tourRoomName = document.getElementById('tour-room-name');
+      const tourHintPill = document.getElementById('tour-hint-pill');
+      const tourPinInfo = document.getElementById('tour-pin-info');
+      const tourFloorNext = document.getElementById('tour-floor-next');
+      const tourNextLabel = document.getElementById('tour-next-label');
+
+      const voPlayBtn = document.getElementById('vo-play-btn');
+      const voPlayIcon = document.getElementById('vo-play-icon');
+      const voProgressFill = document.getElementById('vo-progress-fill');
+      const voMuteBtn = document.getElementById('vo-mute-btn');
+      const voMuteIcon = document.getElementById('vo-mute-icon');
+      const voTextBtn = document.getElementById('vo-text-btn');
+      const tourSoundBtn = document.getElementById('tour-sound-btn');
+      const tourFullscreenBtn = document.getElementById('tour-fullscreen-btn');
+
+      const panelInfo = document.getElementById('panel-info');
+      const infoPanelTitle = document.getElementById('info-panel-title');
+      const infoVoPlay = document.getElementById('info-vo-play');
+      const infoVoIcon = document.getElementById('info-vo-icon');
+      const infoVoProgress = document.getElementById('info-vo-progress');
+
+      const panelHelp = document.getElementById('panel-help');
+      const helpStepContent = document.getElementById('help-step-content');
+      const helpPrevBtn = document.getElementById('help-prev-btn');
+      const helpNextBtn = document.getElementById('help-next-btn');
+      const stepDots = document.querySelectorAll('[data-step-dot]');
+
+      const panelAbout = document.getElementById('panel-about');
+      const toastEl = document.getElementById('toast');
+
+      const vrStage = document.getElementById('vr-stage');
+      const stereoLeft = document.getElementById('stereo-left');
+      const stereoRight = document.getElementById('stereo-right');
+      const gazeReticle = document.getElementById('gaze-reticle');
+      const vrFloatingPanel = document.getElementById('vr-floating-panel');
+
+      const galleryToggle = document.getElementById('gallery-toggle');
+      const galleryPanel = document.getElementById('gallery-panel');
+      const galleryItems = document.querySelectorAll('[data-gallery]');
+
+      /* ===================================================================
+         INISIALISASI GAMBAR BERWARNA KE HALAMAN PEMBUKA, VR, DAN KOMPONEN
+         =================================================================== */
+      document.getElementById('intro-hero-img').src = THEMES.eksterior;
+      vrStage.style.backgroundImage = 'url(' + THEMES.salat + ')';
+      stereoLeft.style.backgroundImage = 'url(' + THEMES.salat + ')';
+      stereoRight.style.backgroundImage = 'url(' + THEMES.salat + ')';
+
+      const compThumbs = document.querySelectorAll('.comp-thumb-img');
+      if (compThumbs[0]) compThumbs[0].src = THEMES.eksterior;
+      if (compThumbs[1]) compThumbs[1].src = THEMES.teras;
+      if (compThumbs[2]) compThumbs[2].src = THEMES.aula;
+
+      /* ===================================================================
+         FUNGSI BANTU UI & TOAST
+         =================================================================== */
+      function showToast(message) {
+        clearTimeout(state.toastTimer);
+        toastEl.innerHTML = '<svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' + message;
+        toastEl.classList.add('is-visible');
+        state.toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      function updateGalleryHighlight(key) {
+        galleryItems.forEach(function (btn) {
+          btn.classList.toggle('is-current', btn.dataset.gallery === key);
+        });
+      }
+
+      function closeAllOverlays() {
+        panelInfo.classList.remove('is-open');
+        panelInfo.setAttribute('aria-hidden', 'true');
+        panelHelp.classList.remove('is-open');
+        panelHelp.setAttribute('aria-hidden', 'true');
+        panelAbout.classList.remove('is-open');
+        panelAbout.setAttribute('aria-hidden', 'true');
+      }
+
+      let overlayOpener = null;
+
+      function rememberOpener() {
+        const el = document.activeElement;
+        if (el && !el.closest('.info-overlay, .modal-overlay')) overlayOpener = el;
+      }
+
+      function dismissOverlays() {
+        if (!document.querySelector('.info-overlay.is-open, .modal-overlay.is-open')) return;
+        closeAllOverlays();
+        updateGalleryHighlight(state.activeScreen);
+        if (overlayOpener && overlayOpener.isConnected) overlayOpener.focus();
+      }
+
+      function showScreen(screenId) {
+        closeAllOverlays();
+        state.activeScreen = screenId;
+        screens.forEach(function (el) {
+          el.classList.toggle('is-active', el.id === screenId);
+        });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        updateGalleryHighlight(screenId);
+
+        if (screenId === 'screen-c') {
+          renderTourArea();
+          // Tampilkan onboarding bantuan otomatis saat pertama kali masuk tur
+          if (!state.hasEnteredTourOnce) {
+            state.hasEnteredTourOnce = true;
+            openHelp(0);
+          }
+        } else if (screenId === 'screen-d') {
+          renderFinishScreen();
+        }
+      }
+
+      /* ===================================================================
+         LAYAR B: RENDER TAB LANTAI & GRID KARTU AREA
+         =================================================================== */
+      function renderAreas() {
+        const list = AREAS.filter(function (item) {
+          return item.floor === state.selectedFloor;
+        });
+
+        areasGrid.innerHTML = '';
+        list.forEach(function (area) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'area-card';
+          if (!area.available) {
+            btn.disabled = true;
+          }
+
+          const badgeText = area.available ? area.floor : 'Segera hadir';
+          const badgeClass = area.available ? 'pill pill--on-photo area-card__badge' : 'pill area-card__badge';
+          const arrowSvg = area.available
+            ? '<svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+            : '<svg class="svg-icon svg-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+          btn.innerHTML =
+            '<span class="area-card__media">' +
+              '<img src="' + area.image + '" alt="Foto panorama ' + area.name + ' di ' + area.floor + '">' +
+              '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+            '</span>' +
+            '<span class="area-card__body">' +
+              '<span class="area-card__title">' + area.name + '</span>' +
+              '<span class="area-card__arrow" aria-hidden="true">' + arrowSvg + '</span>' +
+            '</span>';
+
+          if (area.available) {
+            btn.addEventListener('click', function () {
+              enterArea(area.id);
+            });
+          }
+
+          areasGrid.appendChild(btn);
+        });
+      }
+
+      floorTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.selectedFloor = tab.dataset.floor;
+          floorTabs.forEach(function (t) {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderAreas();
+        });
+      });
+
+      /* ===================================================================
+         LAYAR C: LOGIKA TUR 360 & SIMULASI DRAG PANORAMA
+         =================================================================== */
+      function getAreaById(id) {
+        return AREAS.find(function (a) { return a.id === id; }) || AREAS[0];
+      }
+
+      function enterArea(areaId) {
+        state.currentAreaId = areaId;
+        if (state.visitedIds.indexOf(areaId) === -1) {
+          state.visitedIds.push(areaId);
+        }
+        state.panoX = -180;
+        showScreen('screen-c');
+      }
+
+      function updateHotspotPositions() {
+        // Menggerakkan pin info dan panah lantai mengikuti geseran panorama
+        const width = tourStage.clientWidth || 1000;
+        const pinOffset = (((620 + state.panoX) % 1600) + 1600) % 1600;
+        const arrowOffset = (((940 + state.panoX) % 1600) + 1600) % 1600;
+
+        tourPinInfo.style.left = Math.min(Math.max(pinOffset * (width / 1200), 108), width - 108) + 'px';
+        tourFloorNext.style.left = Math.min(Math.max(arrowOffset * (width / 1200), 108), width - 108) + 'px';
+      }
+
+      window.addEventListener('resize', function () {
+        if (state.activeScreen === 'screen-c') updateHotspotPositions();
+      });
+
+      function renderTourArea() {
+        const area = getAreaById(state.currentAreaId);
+        const nextArea = getAreaById(area.nextId || 'halaman-depan');
+
+        tourStage.style.backgroundImage = 'url(' + area.image + ')';
+        tourStage.style.backgroundPosition = state.panoX + 'px center';
+        tourFloorBadge.textContent = area.floor;
+        tourRoomName.textContent = area.name;
+        tourNextLabel.textContent = 'Menuju ' + nextArea.name;
+        infoPanelTitle.textContent = area.name;
+        updateHotspotPositions();
+      }
+
+      tourStage.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        state.isDragging = true;
+        state.dragStartX = e.clientX;
+        state.dragOriginPanoX = state.panoX;
+        tourStage.classList.add('is-dragging');
+        tourStage.setPointerCapture(e.pointerId);
+      });
+
+      tourStage.addEventListener('pointermove', function (e) {
+        if (!state.isDragging) return;
+        const delta = e.clientX - state.dragStartX;
+        state.panoX = state.dragOriginPanoX + delta;
+        tourStage.style.backgroundPosition = state.panoX + 'px center';
+        updateHotspotPositions();
+
+        if (!state.hasDraggedPanorama && Math.abs(delta) > 12) {
+          state.hasDraggedPanorama = true;
+          tourHintPill.classList.add('is-hidden');
+        }
+      });
+
+      function endDrag() {
+        if (!state.isDragging) return;
+        state.isDragging = false;
+        tourStage.classList.remove('is-dragging');
+      }
+
+      tourStage.addEventListener('pointerup', endDrag);
+      tourStage.addEventListener('pointercancel', endDrag);
+
+      tourFloorNext.addEventListener('click', function () {
+        const current = getAreaById(state.currentAreaId);
+        const targetId = current.nextId || 'halaman-depan';
+        enterArea(targetId);
+        showToast('Berpindah ke ' + getAreaById(targetId).name);
+      });
+
+      tourPinInfo.addEventListener('click', function () {
+        openInfoPanel();
+      });
+
+      /* ===================================================================
+         KONTROL VOICE OVER (SIMULASI PROGRES & BISUKAN)
+         =================================================================== */
+      function renderVoIcons() {
+        const playSvg = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        const pauseSvg = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+        voPlayIcon.innerHTML = state.voPlaying ? pauseSvg : playSvg;
+        infoVoIcon.innerHTML = state.voPlaying ? pauseSvg : playSvg;
+        voPlayBtn.setAttribute('aria-label', state.voPlaying ? 'Jeda narasi suara' : 'Putar narasi suara');
+
+        const unmutedSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>';
+        const mutedSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+        voMuteIcon.innerHTML = state.voMuted ? mutedSvg : unmutedSvg;
+        tourSoundBtn.querySelector('svg').innerHTML = state.voMuted ? mutedSvg : unmutedSvg + '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+        voMuteBtn.setAttribute('aria-pressed', state.voMuted ? 'true' : 'false');
+        tourSoundBtn.setAttribute('aria-pressed', state.voMuted ? 'true' : 'false');
+      }
+
+      function updateVoProgressUI() {
+        const pct = Math.round(state.voProgress) + '%';
+        voProgressFill.style.width = pct;
+        infoVoProgress.style.width = pct;
+        const bar = voProgressFill.parentElement;
+        if (bar) bar.setAttribute('aria-valuenow', String(Math.round(state.voProgress)));
+      }
+
+      function toggleVoiceOver() {
+        state.voPlaying = !state.voPlaying;
+        clearInterval(state.voTimer);
+
+        if (state.voPlaying) {
+          if (state.voProgress >= 100) state.voProgress = 0;
+          showToast(state.voMuted ? 'Narasi berjalan dalam mode bisu' : 'Narasi suara diputar');
+          state.voTimer = setInterval(function () {
+            state.voProgress += 2;
+            if (state.voProgress >= 100) {
+              state.voProgress = 100;
+              state.voPlaying = false;
+              clearInterval(state.voTimer);
+              renderVoIcons();
+            }
+            updateVoProgressUI();
+          }, 200);
+        } else {
+          showToast('Narasi suara dijeda');
+        }
+        renderVoIcons();
+      }
+
+      function toggleMute() {
+        state.voMuted = !state.voMuted;
+        renderVoIcons();
+        showToast(state.voMuted ? 'Suara dibisukan' : 'Suara diaktifkan');
+      }
+
+      voPlayBtn.addEventListener('click', toggleVoiceOver);
+      infoVoPlay.addEventListener('click', toggleVoiceOver);
+      voMuteBtn.addEventListener('click', toggleMute);
+      tourSoundBtn.addEventListener('click', toggleMute);
+      voTextBtn.addEventListener('click', openInfoPanel);
+
+      tourFullscreenBtn.addEventListener('click', function () {
+        const root = document.documentElement;
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (root.requestFullscreen) {
+          root.requestFullscreen().catch(function () {
+            showToast('Layar penuh tidak dapat diaktifkan');
+          });
+        } else {
+          showToast('Browser ini tidak mendukung layar penuh');
+        }
+      });
+
+      document.addEventListener('fullscreenchange', function () {
+        tourFullscreenBtn.setAttribute('aria-pressed', document.fullscreenElement ? 'true' : 'false');
+      });
+
+      /* ===================================================================
+         LAYAR D: SELESAI TUR
+         =================================================================== */
+      function renderFinishScreen() {
+        const chipsBox = document.getElementById('finish-chips');
+        const countEl = document.getElementById('finish-count');
+        countEl.textContent = String(state.visitedIds.length);
+        chipsBox.innerHTML = '';
+
+        state.visitedIds.forEach(function (id) {
+          const area = getAreaById(id);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.textContent = area.floor + ' : ' + area.name;
+          chip.addEventListener('click', function () {
+            enterArea(area.id);
+          });
+          chipsBox.appendChild(chip);
+        });
+      }
+
+      /* ===================================================================
+         PANEL OVERLAY (INFORMASI, BANTUAN 3 LANGKAH, TENTANG)
+         =================================================================== */
+      function openInfoPanel() {
+        rememberOpener();
+        closeAllOverlays();
+        const area = getAreaById(state.currentAreaId);
+        infoPanelTitle.textContent = area.name;
+        document.getElementById('info-panel-text').textContent = INFO_TEXT;
+        panelInfo.classList.add('is-open');
+        panelInfo.setAttribute('aria-hidden', 'false');
+        updateGalleryHighlight('panel-info');
+        document.getElementById('info-close-btn').focus();
+      }
+
+      const HELP_STEPS = [
+        {
+          title: '1. Geser untuk melihat sekeliling',
+          desc: 'Seret layar ke kiri atau kanan untuk memutar pandangan 360 derajat di dalam ruangan masjid.',
+          icon: '<path d="M18 8 22 12 18 16"/><path d="M6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/>'
+        },
+        {
+          title: '2. Ketuk panah di lantai untuk pindah',
+          desc: 'Arahkan pandangan atau ketuk penanda panah rebah di lantai untuk berpindah antar ruang dan lantai.',
+          icon: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'
+        },
+        {
+          title: '3. Ketuk pin "i" untuk membaca informasi',
+          desc: 'Sentuh atau tatap ikon huruf "i" setinggi mata untuk membuka ringkasan sejarah dan arsitektur.',
+          icon: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
+        }
+      ];
+
+      function renderHelpStep() {
+        const step = HELP_STEPS[state.helpStep];
+        helpStepContent.innerHTML =
+          '<div class="help-step-icon" aria-hidden="true">' +
+            '<svg class="svg-icon" viewBox="0 0 24 24">' + step.icon + '</svg>' +
+          '</div>' +
+          '<h3 class="t-h2" style="font-size:1.125rem;">' + step.title + '</h3>' +
+          '<p class="t-caption" style="color:var(--ink);">' + step.desc + '</p>';
+
+        stepDots.forEach(function (dot, idx) {
+          dot.classList.toggle('is-active', idx === state.helpStep);
+        });
+        helpPrevBtn.disabled = state.helpStep === 0;
+        helpNextBtn.textContent = state.helpStep === HELP_STEPS.length - 1 ? 'Mulai Jelajah' : 'Lanjut';
+      }
+
+      function openHelp(stepIndex) {
+        rememberOpener();
+        closeAllOverlays();
+        state.helpStep = typeof stepIndex === 'number' ? stepIndex : 0;
+        renderHelpStep();
+        panelHelp.classList.add('is-open');
+        panelHelp.setAttribute('aria-hidden', 'false');
+        updateGalleryHighlight('panel-help');
+        document.getElementById('help-close-btn').focus();
+      }
+
+      function openAbout() {
+        rememberOpener();
+        closeAllOverlays();
+        panelAbout.classList.add('is-open');
+        panelAbout.setAttribute('aria-hidden', 'false');
+        updateGalleryHighlight('panel-about');
+        document.getElementById('about-close-btn').focus();
+      }
+
+      document.getElementById('info-close-btn').addEventListener('click', dismissOverlays);
+      document.getElementById('help-close-btn').addEventListener('click', dismissOverlays);
+      document.getElementById('about-close-btn').addEventListener('click', dismissOverlays);
+      document.getElementById('about-ok-btn').addEventListener('click', dismissOverlays);
+
+      helpPrevBtn.addEventListener('click', function () {
+        if (state.helpStep > 0) {
+          state.helpStep -= 1;
+          renderHelpStep();
+        }
+      });
+
+      helpNextBtn.addEventListener('click', function () {
+        if (state.helpStep < HELP_STEPS.length - 1) {
+          state.helpStep += 1;
+          renderHelpStep();
+        } else {
+          dismissOverlays();
+        }
+      });
+
+      /* ===================================================================
+         SIMULASI GAZE 1,5 DETIK & INTERAKSI CONTOH SCENE VR
+         =================================================================== */
+      document.getElementById('trigger-gaze-btn').addEventListener('click', function () {
+        gazeReticle.classList.remove('is-gazing');
+        void gazeReticle.offsetWidth;
+        gazeReticle.classList.add('is-gazing');
+        showToast('Tatapan mata aktif (1,5 detik)');
+      });
+
+      document.getElementById('vr-panel-close').addEventListener('click', function () {
+        vrFloatingPanel.style.display = 'none';
+        showToast('Panel VR ditutup. Ketuk ulang Galeri Layar untuk reset.');
+      });
+
+      document.getElementById('vr-audio-btn').addEventListener('click', toggleVoiceOver);
+      document.getElementById('vr-dock-sound').addEventListener('click', toggleMute);
+
+      /* ===================================================================
+         AKSI NAVIGASI PRODUK & GALERI LAYAR
+         =================================================================== */
+      document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-action]');
+        if (!trigger) return;
+        const act = trigger.dataset.action;
+
+        if (act === 'start-tour') {
+          enterArea('halaman-depan');
+        } else if (act === 'go-areas') {
+          showScreen('screen-b');
+        } else if (act === 'go-intro') {
+          showScreen('screen-a');
+        } else if (act === 'go-tour') {
+          showScreen('screen-c');
+        } else if (act === 'finish-tour') {
+          showScreen('screen-d');
+        } else if (act === 'restart-tour') {
+          state.visitedIds = ['halaman-depan'];
+          enterArea('halaman-depan');
+        } else if (act === 'open-help') {
+          openHelp(0);
+        } else if (act === 'open-about') {
+          openAbout();
+        }
+      });
+
+      document.getElementById('demo-toast-btn').addEventListener('click', function () {
+        showToast('Contoh notifikasi toast berhasil ditampilkan');
+      });
+
+      galleryToggle.addEventListener('click', function () {
+        const open = !galleryPanel.classList.contains('is-open');
+        galleryPanel.classList.toggle('is-open', open);
+        galleryToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      galleryItems.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.dataset.gallery;
+          if (target === 'panel-info') {
+            if (state.activeScreen !== 'screen-c') {
+              showScreen('screen-c');
+            }
+            openInfoPanel();
+          } else if (target === 'panel-help') {
+            openHelp(0);
+          } else if (target === 'panel-about') {
+            openAbout();
+          } else {
+            if (target === 'screen-vr') {
+              vrFloatingPanel.style.display = 'flex';
+            }
+            showScreen(target);
+          }
+        });
+      });
+
+      // Tutup overlay dengan tombol Escape demi aksesibilitas papan ketik
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          dismissOverlays();
+          return;
+        }
+        const modal = document.querySelector('.modal-overlay.is-open');
+        if (e.key !== 'Tab' || !modal) return;
+        const items = modal.querySelectorAll('button:not(:disabled)');
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!modal.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      });
+
+      // Render awal daftar area
+      renderAreas();
+      renderVoIcons();
+    })();
+  </script>
+</body>
+</html>

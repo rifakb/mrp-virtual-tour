@@ -1,0 +1,332 @@
+/* =====================================================================
+   LAYAR A: PEMBUKA (DNA SLIDE SAMPUL PDF)
+   ===================================================================== */
+.intro-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: var(--sp-24);
+  padding-bottom: var(--sp-48);
+  gap: var(--sp-24);
+}
+
+.intro-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-16);
+}
+
+/* Di mobile: foto di atas, konten di bawah sesuai spesifikasi */
+.intro-stage {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-24);
+  align-items: center;
+}
+
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-16);
+  width: 100%;
+  max-width: 600px;
+  /* Di kolom flex, max-width tanpa margin otomatis membuat blok menempel ke kiri */
+  align-self: center;
+  position: relative;
+  z-index: 3;
+}
+
+.intro-lead {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.intro-title-wrap {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  text-align: center;
+}
+
+.intro-photo-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 38vh, 420px);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background-color: var(--warm-fallback);
+  box-shadow: var(--elev-2);
+}
+
+.intro-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-12);
+  margin-top: var(--sp-8);
+}
+
+@media (min-width: 768px) {
+  .intro-layout {
+    padding-top: var(--sp-32);
+    padding-bottom: var(--sp-64);
+    justify-content: center;
+  }
+
+  .intro-stage {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Judul raksasa menimpa tepi atas foto seperti sampul PDF tanpa terpotong */
+  .intro-title-wrap {
+    margin-bottom: calc(var(--fs-display) * -0.34);
+  }
+
+  .intro-title-wrap .t-display {
+    /* Pelindung halus agar huruf tetap terbaca jernih di tepi foto berwarna */
+    text-shadow: 0 var(--bw-medium) 0 var(--bg), 0 calc(var(--bw-medium) * -1) 0 var(--bg), var(--bw-medium) 0 0 var(--bg), calc(var(--bw-medium) * -1) 0 0 var(--bg);
+  }
+
+  .intro-photo-frame {
+    height: clamp(260px, 42vh, 400px);
+    z-index: 2;
+  }
+
+  .intro-copy {
+    margin-top: var(--sp-24);
+  }
+}
+
+/* =====================================================================
+   LAYAR B: PILIH AREA
+   ===================================================================== */
+.areas-page {
+  padding-top: var(--sp-32);
+  padding-bottom: var(--sp-96);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-48);
+}
+
+.areas-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+}
+
+.areas-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+}
+
+.floor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+
+.areas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-24);
+  margin-top: var(--sp-24);
+}
+
+@media (min-width: 640px) {
+  .areas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .areas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.areas-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  padding-top: var(--sp-24);
+  border-top: var(--bw-hairline) solid var(--line);
+}
+
+.areas-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+}
+
+/* HUD Layar Tur */
+.tour-hud-top {
+  position: absolute;
+  top: var(--sp-16);
+  left: var(--sp-16);
+  right: var(--sp-16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tour-hud-top > * {
+  pointer-events: auto;
+}
+
+.tour-loc-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  min-height: var(--touch-min);
+  padding: var(--sp-8) var(--sp-16);
+  border-radius: var(--r-pill);
+  background-color: var(--surface-on-photo);
+  color: var(--on-photo);
+  border: var(--bw-hairline) solid var(--line-on-photo);
+  max-width: min(100%, 460px);
+}
+
+.tour-loc-pill__floor {
+  padding: var(--sp-4) var(--sp-8);
+  border-radius: var(--r-pill);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-pill);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tour-loc-pill__name {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.tour-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex-wrap: wrap;
+}
+
+.tour-hud-bottom {
+  position: absolute;
+  bottom: var(--sp-16);
+  left: var(--sp-16);
+  right: var(--sp-16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-12);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tour-hud-bottom > * {
+  pointer-events: auto;
+}
+
+.tour-hint-pill {
+  transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+
+.tour-hint-pill.is-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.tour-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-12);
+  width: 100%;
+}
+
+@media (max-height: 440px) {
+  /* Penyesuaian lanskap 844x390 agar HUD tidak menumpuk */
+  .tour-hud-top {
+    top: var(--sp-8);
+    left: var(--sp-12);
+    right: var(--sp-12);
+  }
+  .tour-hud-bottom {
+    bottom: var(--sp-8);
+    gap: var(--sp-8);
+  }
+}
+
+/* Wadah HUD melayang di atas A-Frame, hanya anak-anaknya yang menangkap sentuhan */
+.tour-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Area aman perangkat berponi dan bilah sistem, butuh viewport-fit=cover di index.html */
+.tour-hud-top {
+  top: calc(var(--sp-16) + env(safe-area-inset-top, 0px));
+  left: calc(var(--sp-16) + env(safe-area-inset-left, 0px));
+  right: calc(var(--sp-16) + env(safe-area-inset-right, 0px));
+}
+
+.tour-hud-bottom {
+  bottom: calc(var(--sp-16) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-height: 440px) {
+  .tour-hud-top {
+    top: calc(var(--sp-8) + env(safe-area-inset-top, 0px));
+  }
+}
+
+a-scene {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Tombol kacamata VR bawaan A-Frame hanya relevan di dalam tur, bukan di atas menu */
+body:not(.is-touring) .a-enter-vr {
+  display: none !important;
+}
+
+/* Di ponsel potret, petunjuk naik supaya tidak menabrak tombol VR di pojok kanan bawah */
+@media (max-width: 767px) and (orientation: portrait) {
+  .tour-hud-bottom {
+    bottom: calc(var(--sp-64) + var(--sp-16) + env(safe-area-inset-bottom, 0px));
+  }
+}
